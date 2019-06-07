@@ -6,5 +6,6 @@
 ### Ryzen Embedded V1000
 ## Picasso
 
-# Laptop/Mother Boards
+# Laptop/Motherboards
 ### ThinkPad E485/E585
+### HP db-series
