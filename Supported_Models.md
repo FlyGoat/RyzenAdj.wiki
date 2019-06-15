@@ -7,5 +7,6 @@
 ## Picasso
 
 # Laptop/Motherboards
-### ThinkPad E485/E585
 ### HP db-series
+### ThinkPad A485
+### ThinkPad E485/E585
