@@ -13,7 +13,7 @@ And [HWiNFO](https://www.hwinfo.com/) does a great job in logging temperature an
 Before we talk about handling of battery management, multiple power profiles or unexpected value resets from hidden software, you should at first check which values actually need to be changed.  
 
 ## --stapm-limit / STAPM Limit
-has no effect on Renoir, value gets applied but overwritten by current limit (fast limit, slow limit, skin temperature power limit)
+has no effect on Renoir, value gets applied but overwritten by current active limit (fast limit, slow limit, skin temperature power limit)
 
 ## --fast-limit / PPT Limit Fast
 your maximum boost limit, only used if `PPT VALUE SLOW` < `PPT LIMIT SLOW` which gets controlled by `SlowPPTTimeConstant`(--slow-time)
