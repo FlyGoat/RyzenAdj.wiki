@@ -16,16 +16,16 @@ Before we talk about handling of battery management, multiple power profiles or 
 has no effect on Renoir, value gets applied but overwritten by current limit (fast limit, slow limit, skin temperature power limit)
 
 ## --fast-limit / PPT Limit Fast
- your maximum boost limit, valid for --slow-time amount of seconds
+your maximum boost limit, only used if `PPT VALUE SLOW` < `PPT LIMIT SLOW` which gets controlled by `SlowPPTTimeConstant`(--slow-time)
 
 ## --slow-limit / PPT Limit Slow
-Is used after SlowPPTTimeConstant (--slow-time) is reached - don’t use to high values here, or otherwise you will lose your boost performance. If you select a value which result into long time temperature which are 10°C or 20°C below your maximum temperature, you will get a more responsive system after your high demanding load is done.
+Is used after `SlowPPTTimeConstant`(--slow-time) is reached - don’t use to high values here, or otherwise you will lose your boost performance. If you select a value which result into long time temperature which are 10°C or 20°C below your maximum temperature, you will get a more responsive system after your high demanding load is done.
 
 ## --stapm-time / StampTimeConstant
 has no effect on Renoir, value doesn’t even get applied to the pm table
 
 ## --slow-time / SlowPPTTimeConstant
-Time does control how long you are able to use the PPT Limit fast(--fast-limit)
+Time does control how long you are able to use the `PPT LIMIT FAST`(--fast-limit)
 But it doesn’t tell that the Boost does last exactly X amount of seconds. The amount of seconds is used to calculate the PPT Value Slow. So basically it tells how many old power consumption values are used to calculate PPT Value Slow average. The larger this value gets as longer it takes to push the average value of PPT Value Slow to the PPT Limit Slow.
 
 ## --tctl-temp / THM Limit (Core, GFX, SOC)
@@ -42,7 +42,7 @@ For example
 You need to change this limit only if PM Table does report this value as reason for not reaching your target package wattage
 
 ## --vrmmax-current / EDC Limit VDD
-Similar like TDC Limit VDD (--vrm-current), only raise this if it does hold you back. But this value is more important for GPU. GPU can pull a lot more amps without hitting your temperature or power target. Maybe the very aggressive GPU boost algorithm are the reason for that. So don’t forget testing GPU benchmarks during your power management setup.
+Similar like `TDC Limit VDD`(--vrm-current), only raise this if it does hold you back. But this value is more important for GPU. GPU can pull a lot more amps without hitting your temperature or power target. Maybe the very aggressive GPU boost algorithm are the reason for that. So don’t forget testing GPU benchmarks during your power management setup.
 
 ## --vrmsoc-current / TDC Limit SoC and --vrmsocmax-current / EDC Limit SoC
 SoC power is very unlikely to make trouble because it is only for things like memory controller and so on.
@@ -68,7 +68,7 @@ But don’t go crazy with this value, some devices may rely on it as workaround 
 Unfortunately you cannot change the temperature power limit. My device uses 15W limit for over skin temperature protection.
 
 ## --dgpu-skin-temp / STT Limit dGPU
-Same thing like STT Limit APU (--apu-skin-temp) but only useful for devices with dedicated GPU
+Same thing like `STT Limit APU`(--apu-skin-temp) but only useful for devices with dedicated GPU
 
 ## --apu-slow-limit / PPT Limit APU
 You can change the reported pm table value on Renoir, but on my device usage power is always reported as 0, so it doesn't do anything.
