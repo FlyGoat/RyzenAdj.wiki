@@ -1,0 +1,71 @@
+How to properly remove limits on your Mobile Renoir
+
+# Preparation
+Search a tool which does give you access to the complete PM Tabel, tools like HWiNFO doesn’t have all values.
+RMT from XXX is recommended for limit monitoring and HWiNFO does a great job in logging temperature and proc-hot problems.
+
+# Selection of the right values
+
+Before we talk about handling of battery management, multiple power profiles or unexpected value resets from hidden software, you should at first check which values actually need to be changed.  
+
+## --stapm-limit / STAPM Limit
+has no effect on Renoir, value gets applied but overwritten by current limit (fast limit, slow limit, skin temperature power limit)
+
+## --fast-limit / PPT Limit Fast
+ your maximum boost limit, valid for --slow-time amount of seconds
+
+## --slow-limit / PPT Limit Slow
+Is used after SlowPPTTimeConstant (--slow-time) is reached - don’t use to high values here or otherwise you will loose your boost performance. If you select a value which result into long time temperature which are 10 C or 20 C below your maximum temperature, you will get a more responsive system after your high demanding load is done.
+
+## --stapm-time / StampTimeConstant
+has no effect on Renoir, value doesn’t even get applied to the pm table
+
+## --slow-time / SlowPPTTimeConstant
+Time does control how long you are able to use the PPT Limit fast(--fast-limit)
+But it doesn’t tell that the Boost does last exactly X amount of seconds. The amount of seconds is used to calculate the PPT Value Slow. So basically it tells how many old power consumption values are used to calculate PPT Value Slow average. The larger this value gets as longer it takes to push the average value of PPT Value Slow to the PPT Limit Slow.
+
+## --tctl-temp / THM Limit (Core, GFX, SOC)
+Put your temperature target here. But be careful there is a hidden prochot failsafe thermal limit.
+In if you do select a to high value, proc-hot get triggered and limit your CPU power to below 4W which nearly freezes the system . So your number 1 goal should be proc-hot prevention, because all the small tuning gains means nothing if the experience with the system does suck.
+For example 
+-	my device has a max temp of 100, if I enter 102°C only 100 gets applied.
+-	I guess my prochot is around 102-105°C, you might guess you are save with 100°C? Wrong!
+-	Sustained workloads are fine, temperature get managed to stay between 99.9 to 100.3
+-	Workload demand spikes are not fine, because the thermal management has a little delay around 1000ms. And this is a problem with extreme changes in workload. Even with sensor polling of only 2000ms I could get single readings of 103°C proc-hot gets triggered and the whole system gets limited to 4W for some seconds
+-	Using 97°C did fix the proc-hot issue for transient workloads 
+
+## --vrm-current / TDC Limit VDD
+You need to change this limit only if PM Table does report this value as reason for not reaching your target package wattage
+
+## --vrmmax-current / EDC Limit VDD
+Similar like TDC Limit VDD (--vrm-current), only raise this if it does hold you back. But this value is more important for GPU. GPU can pull a lot more amps without hitting your temperature or power target. Maybe the very aggressive GPU boost algorithm are the reason for that. So don’t forget testing GPU benchmarks during your power management setup.
+
+## --vrmsoc-current / TDC Limit SoC and --vrmsocmax-current / EDC Limit SoC
+SoC power is very unlikely to make trouble because it is only for things like memory controller and so on.
+
+## --psi0-current / PSI0 Limit VDD and --psi0soc-current / PSI0 Limit SoC
+Are not used on my Renoir device, you will see your value changes in PM Table but there is no power measurement reported on my device
+
+## --prochot-deassertion-ramp
+Would be cool to be able to make the prochot limit a little bit less harsh to your system. But unfortunately this controls only the power after you did endure the 5 seconds of painful slow 4W performance.
+Still don't know how prochot-deassertion-ramp does work, at least it is nothing in s or ms. I can only confirm that this does handle the limit applyment after prochot gets released. So I changed the documentation.
+If I use values below ~256 (0x100) nothing happens: feels like limit after prochot for values lower than 256 does exceed my thermal capacity right after a prochot. Which means after a fixed amount of prochot the limit gets so loose that power spikes right from 4W (prochot power limit) up to max power draw possible for my current tctl temperature (maybe 25W).
+But larger values does limit my power draw after prochot:
+- before prochot 45W to 30W depending on temperature until prochot kicks in
+- 4W during prochot
+- after prochot gets released I have 15W for value ~300 or 6W for values like ~20.000
+- after prochot gets released limit stays for at least 10 minutes (didn't test more than 10 minutes for the small value of 300)
+After 10 minutes running cinebench at 15W I did set prochot values like 64 which is so low that right after applying my power draw goes up to maximum.
+I did then a run with 20 000 which does cool down my laptop very fast because for such large values I get only ~6W after prochot gets released. Based on the fast falling temperature I did expect a change in power draw. But after prochot, limit stays the same at ~6W until I lower the prochot-deassertion-ramp value.
+
+## --apu-skin-temp / STT Limit APU
+There is an industry standard for maximum permitted surface temperature of electronic devices. I guess for that reason Renoir got a new thermal limit „skin temperature“. In HWiNFO you will find a „CPU Skin Temperature“ value, this option controls the limit for it. The readings of this sensor do get really close to the actual surface temperature hotspot of my device. This is one of the hidden value which do case unexpected system slowdowns. If you know where you shouldn’t touch your laptop you can raise this tempura to 50° or 55°
+But don’t go crazy with this value, some devices may rely on it as workaround for wrong material selection.
+Unfortunately you cannot change the temperature power limit. My device uses 15W limit for over skin temperature protection.
+
+## --dgpu-skin-temp / STT Limit dGPU
+Same thing like STT Limit APU (--apu-skin-temp) but only useful for devices with dedicated GPU
+
+## --apu-slow-limit / PPT Limit APU
+You can change the reported pm table value on Renoir but on my device usage power is always reported as 0 so it does do anything.
+
