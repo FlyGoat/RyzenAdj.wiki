@@ -16,14 +16,21 @@ Before we talk about handling of battery management, multiple power profiles or 
 has no effect on Renoir, value gets applied but overwritten by current active limit (fast limit, slow limit, skin temperature power limit)
 
 ## --fast-limit / PPT Limit Fast
-your maximum boost limit, only used if `PPT VALUE SLOW` < `PPT LIMIT SLOW` which gets controlled by `SlowPPTTimeConstant`(--slow-time)
+Limits your `PPT VALUE FAST` (actual power draw)
+
+Your maximum boost limit, in easy words: Power Limit for X amount of seconds `SlowPPTTimeConstant`(--slow-time).
+But actually it is only used if `PPT VALUE SLOW` < `PPT LIMIT SLOW` and `PPT VALUE SLOW`(average power draw) gets controlled by `SlowPPTTimeConstant`(--slow-time) while `PPT VALUE FAST` is the current power draw
 
 ## --slow-limit / PPT Limit Slow
-Is used after `SlowPPTTimeConstant`(--slow-time) is reached - don’t use to high values here, or otherwise you will lose your boost performance. If you select a value which result into long time temperature which are 10°C or 20°C below your maximum temperature, you will get a more responsive system after your high demanding load is done.
+Limits your `PPT VALUE SLOW` (average power draw)
+
+Don’t use to high values for your average power draw, or otherwise you will lose your boost performance.
+
+You should select a value which results into long time temperatures 10°C or 20°C below your maximum temperature, to get 10-20°C temperature headroom for boosting, this will make your system more responsive after a high demanding load is done.
 
 ## --slow-time / SlowPPTTimeConstant
 Time does control how long you are able to use the `PPT LIMIT FAST`(--fast-limit)
-But it doesn’t tell that the Boost does last exactly X amount of seconds. The amount of seconds is used to calculate the PPT Value Slow. So basically it tells how many old power consumption values are used to calculate PPT Value Slow average. The larger this value gets as longer it takes to push the average value of PPT Value Slow to the PPT Limit Slow.
+But it doesn’t tell that boost does last exactly X amount of seconds. The amount of seconds is used to calculate the `PPT VALUE SLOW` (average power draw). So basically it tells how many old power consumption values are used to calculate your average power draw. The larger this value gets as longer it takes to push the average value of `PPT VALUE SLOW` to `PPT LIMIT SLOW`(--slow-limit).
 
 ## --stapm-time / StampTimeConstant
 has no effect on Renoir, value doesn’t even get applied to the PM table
