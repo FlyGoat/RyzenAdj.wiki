@@ -38,12 +38,15 @@ has no effect on Renoir, value doesn’t even get applied to the PM table
 ## --tctl-temp / THM Limit (Core, GFX, SOC)
 Put your temperature target here. But be careful there is a hidden prochot failsafe thermal limit.
 If you do select to high values, proc-hot gets triggered and limit your CPU power below 4W, which nearly freezes the system. So your number 1 goal should be proc-hot prevention, because all the small tuning gains means nothing, if the overall system experience does suck.
+
 For example 
 - my device has a max temp of 100, if I enter 102°C only 100 gets applied.
 - I guess my prochot is around 102-105°C, you might guess you are safe with 100°C? Wrong!
 - Sustained workloads are fine, temperature get managed to stay between 99.9 to 100.3
 - Workload demand spikes are not fine, because the thermal management has a little delay around 1000ms. And this is a problem with extreme changes in workload. Even with sensor polling of only 2000ms I could get single readings of 103°C proc-hot gets triggered and the whole system gets limited to 4W for some seconds
-- Using 97°C did fix the proc-hot issue for transient workloads 
+- Using 97°C did fix the proc-hot issue for transient workloads
+
+Because the prochot temperature limit is unknown you need to monitor if this limit got applied during an unexpected system slowdown. HWiNFO has a Value for this `Thermal Throttling (PROCHOT EXT)` and `Thermal Throttling (PROCHOT CPU)`. Lower your thermal Limit step by step untill you don't get prochot limits anymore.
 
 ## --vrm-current / TDC Limit VDD
 You need to change this limit only if PM Table does report this value as reason for not reaching your target package wattage
