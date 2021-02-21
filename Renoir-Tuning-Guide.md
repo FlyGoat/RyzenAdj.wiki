@@ -21,12 +21,12 @@ your maximum boost limit, only used if `PPT VALUE SLOW` < `PPT LIMIT SLOW` which
 ## --slow-limit / PPT Limit Slow
 Is used after `SlowPPTTimeConstant`(--slow-time) is reached - don’t use to high values here, or otherwise you will lose your boost performance. If you select a value which result into long time temperature which are 10°C or 20°C below your maximum temperature, you will get a more responsive system after your high demanding load is done.
 
-## --stapm-time / StampTimeConstant
-has no effect on Renoir, value doesn’t even get applied to the pm table
-
 ## --slow-time / SlowPPTTimeConstant
 Time does control how long you are able to use the `PPT LIMIT FAST`(--fast-limit)
 But it doesn’t tell that the Boost does last exactly X amount of seconds. The amount of seconds is used to calculate the PPT Value Slow. So basically it tells how many old power consumption values are used to calculate PPT Value Slow average. The larger this value gets as longer it takes to push the average value of PPT Value Slow to the PPT Limit Slow.
+
+## --stapm-time / StampTimeConstant
+has no effect on Renoir, value doesn’t even get applied to the PM table
 
 ## --tctl-temp / THM Limit (Core, GFX, SOC)
 Put your temperature target here. But be careful there is a hidden prochot failsafe thermal limit.
