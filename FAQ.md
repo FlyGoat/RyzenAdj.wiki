@@ -44,6 +44,9 @@ For limit monitoring we would suggest to checkout [Renoir-Mobile-Tuning](https:/
 ## Error Message pcilib: sysfs_write: write failed: Operation not permitted
 Try to turn off secure boot.
 
-## Error Message WinRing0 Err: 0x2 Unable to get PCI Obj Unable to init ryzenadj, check permission
+## Error Message WinRing0 Err: 0x2 Unable to get PCI Obj
 You need to run ryzenAdj as administrator because accessing PCI isn't allowed in user mode
 If you're already running as administrator, check if you have enabled Windows Defender> Device Security > Core Isolation > Memory Integrity because ryzenadj doesn't work with this enabled for some users.
+
+## Error Message Unable to init ryzenadj, check permission
+This message is used for all kinds of initialization errors. Please try to fix it by going through the solution descriptions of the other error messages.
