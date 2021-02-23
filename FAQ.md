@@ -1,5 +1,5 @@
 ## Is Ryzen Desktop supported?
-Because Most Desktop motherboards have the possibility to properly tweak the limits this project does focus on mobile platforms with limit BIOS options.
+Because most Desktop motherboards have possibilities to properly tweak all limits, this project does focus on mobile platforms with limited BIOS options.
 
 Please use [ZenStates](https://github.com/irusanov/ZenStates) or [ZenStates-Linux](https://github.com/irusanov/ZenStates-Linux) instead because it is focused on Desktop support.
 
