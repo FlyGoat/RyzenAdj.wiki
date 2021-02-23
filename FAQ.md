@@ -34,7 +34,10 @@ You may check nbfc and other tools.
 ## Would it be possible to reset values without restart?
 No, because we can not read out the default values. Default values get set during boot process via BIOS. But anything can overwrite these values like for example when you change to battery power some values already get overwritten.
 
-It is only possible to read the current limits from PTable, but we don't care about monitoring right now. Which means we don't have any PTable implementation at all.
+It is only possible to read the current limits from PTable, but we don't care about monitoring right now. Which means we don't have any PTable implementation at all. But even if we would have it, PTable is not enough for a reset feature because:
+- PTable does not have values for all adjustment options
+- risk is high that some options does not work on all possible plattforms, so reset will always be an incomplete which raises wrong expectations by the user
+- PTable does exist in multiple versions, readout errors could lead into setting wrong. Or more clearly setting random values totally uncontrolled by the user which could harm your system even more.
 
 For limit monitoring we would suggest to checkout [Renoir-Mobile-Tuning](https://github.com/sbski/Renoir-Mobile-Tuning) you can use this to write down your old limits as well. But it is more easy to just restart your system to apply default values.
 
