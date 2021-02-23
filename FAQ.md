@@ -36,3 +36,4 @@ Try to turn off secure boot.
 
 ## Error Message WinRing0 Err: 0x2 Unable to get PCI Obj Unable to init ryzenadj, check permission
 You need to run ryzenAdj as administrator because accessing PCI isn't allowed in user mode
+If you're already running as administrator, check if you have enabled Windows Defender> Device Security > Core Isolation > Memory Integrity because ryzenadj doesn't work with this enabled for some users.
