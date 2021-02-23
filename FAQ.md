@@ -8,6 +8,13 @@ If you have a good reason to not use ZenStates, please tell us. Compelling reaso
 ## Undervolting Support?
 We didn't found any ways to change voltage on mobile platforms so far.
 
+## Does it keep the values after restart?
+No, during boot factory settings gets applied.
+
+## Why do I lose my values even without restart?
+Some users reported that the settings of RyzenAdj aren't constant. The power limits will be pulled back to 15W or some other values after some time.
+
+Well, that's not a problem with RyzenAdj itself but probably your ACPI table or EC or AMD SMU itself. Since the RyzenAdj is doing basically identical with what DSDT injection did. There must be something that is fighting against your adjustments.
 
 ## Error Message pcilib: sysfs_write: write failed: Operation not permitted
 Try to turn off secure boot.
