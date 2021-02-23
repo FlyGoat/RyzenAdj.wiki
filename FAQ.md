@@ -31,6 +31,13 @@ RyzenAdj intends to be utility to adjust CPU power management settings.
 
 You may check nbfc and other tools.
 
+## Would it be possible to reset values without restart?
+No, because we can not read out the default values. Default values get set during boot process via BIOS. But anything can overwrite these values like for example when you change to battery power some values already get overwritten.
+
+It is only possible to read the current limits from PTable, but we don't care about monitoring right now. Which means we don't have any PTable implementation at all.
+
+For limit monitoring we would suggest to checkout [Renoir-Mobile-Tuning](https://github.com/sbski/Renoir-Mobile-Tuning) you can use this to write down your old limits as well. But it is more easy to just restart your system to apply default values.
+
 ## Error Message pcilib: sysfs_write: write failed: Operation not permitted
 Try to turn off secure boot.
 
