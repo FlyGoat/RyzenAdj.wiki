@@ -16,6 +16,14 @@ Some users reported that the settings of RyzenAdj aren't constant. The power lim
 
 Well, that's not a problem with RyzenAdj itself but probably your ACPI table or EC or AMD SMU itself. Since the RyzenAdj is doing basically identical with what DSDT injection did. There must be something that is fighting against your adjustments.
 
+## Would it be possible to add fan control functionality?
+Well that's out of our scope.
+
+Different platforms have their own ways to control fans, we don't want to adopt thousands of platforms.
+RyzenAdj intends to be utility to adjust CPU power management settings.
+
+You may check nbfc and other tools.
+
 ## Error Message pcilib: sysfs_write: write failed: Operation not permitted
 Try to turn off secure boot.
 
