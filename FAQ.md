@@ -5,6 +5,12 @@ Please use [ZenStates](https://github.com/irusanov/ZenStates) or [ZenStates-Linu
 
 If you have a good reason to not use ZenStates, please tell us. Compelling reasons could convince us to spend time porting something over from ZenStates to RyzenAdj.
 
-## Error Message pcilib: sysfs_write: write failed: Operation not permitted
+## Undervolting Support?
+We didn't found any ways to change voltage on mobile platforms so far.
 
+
+## Error Message pcilib: sysfs_write: write failed: Operation not permitted
 Try to turn off secure boot.
+
+## Error Message WinRing0 Err: 0x2 Unable to get PCI Obj Unable to init ryzenadj, check permission
+You need to run ryzenAdj as administrator because accessing PCI isn't allowed in user mode
