@@ -21,7 +21,9 @@ Check if your limit got applied by inspect the PTable values.
 - Windows: use the Monitor Sensors checkbox on [Renoir-Mobile-Tuning](https://github.com/sbski/Renoir-Mobile-Tuning)
 - Linux: TODO (not sure which tool does support the readout)
 
-If your custom limit value is reported in PTable and you are not hitting any other limit reported by PTable, something else does throttle your system.
+If your custom limit value is reported in PTable, but it shows that current value is below custom limit definition
+- you maybe hitting other limits reported by PTable
+- or you are hitting hidden limits which are not reported by PTable 
 - Maybe ACPI/EC is pulling the limit. Probably ACPI edit or other hacks can disable this limit. But we don't cover these types of hacks here.
 
 If your custom limit value is not shown in the PTable
