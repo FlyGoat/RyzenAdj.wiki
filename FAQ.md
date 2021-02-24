@@ -16,12 +16,17 @@ Some users reported that the settings of RyzenAdj aren't constant. The power lim
 
 Well, that's not a problem with RyzenAdj itself but probably your ACPI table or EC or AMD SMU itself. Since the RyzenAdj is doing basically identical with what DSDT injection did. There must be something that is fighting against your adjustments.
 
-## Temperature limit does not work
-Check if your limit got applied into the PTable by using the Monitor Sensors checkbox on [Renoir-Mobile-Tuning](https://github.com/sbski/Renoir-Mobile-Tuning)
+## Temperature or Power limit does not work
+Check if your limit got applied by inspect the PTable values.
+- Windows: use the Monitor Sensors checkbox on [Renoir-Mobile-Tuning](https://github.com/sbski/Renoir-Mobile-Tuning)
+- Linux: TODO (not sure which tool does support the readout)
 
-If your custom limit is reported in PTable and you are not hitting any other limit reported by PTable, something else does throttle your system.
+If your custom limit value is reported in PTable and you are not hitting any other limit reported by PTable, something else does throttle your system.
+- Maybe ACPI/EC is pulling the limit. Probably ACPI edit or other hacks can disable this limit. But we don't cover these types of hacks here.
 
-Maybe ACPI/EC is pulling the limit. Probably ACPI edit or other hacks can disable this limit. But we don't cover these types of hacks here.
+If your custom limit value is not shown in the PTable
+- your command did not work because it is not supported by your device
+- or value got already overwritten by something else
 
 ## Would it be possible to add fan control functionality?
 Well that's out of our scope.
