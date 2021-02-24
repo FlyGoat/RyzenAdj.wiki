@@ -4,10 +4,12 @@ How to properly remove limits on your Mobile Renoir
 Search a tool which does give you access to the complete PM Table.
 
 If you are on Windows tools like HWiNFO doesn’t show you all needed values. 
+- [Renoir Mobile Tuning](https://github.com/sbski/Renoir-Mobile-Tuning) from @sbski is recommended for limit monitoring.
+- [HWiNFO](https://www.hwinfo.com/) does a great job in logging temperature and proc-hot problems.
 
-[Renoir Mobile Tuning](https://github.com/sbski/Renoir-Mobile-Tuning) from @sbski is recommended for limit monitoring.
-
-And [HWiNFO](https://www.hwinfo.com/) does a great job in logging temperature and proc-hot problems.
+For Linux, you need some special things too
+- [ryzen_smu](https://gitlab.com/leogx9r/ryzen_smu) has a [scripts/monitor_cpu.py](https://gitlab.com/leogx9r/ryzen_smu/-/blob/master/scripts/monitor_cpu.py) 
+- you may need to change it a bit to find the values referenced in this guide. Here is the offset of all referenced values [SystemMonitor.cs](https://github.com/sbski/Renoir-Mobile-Tuning/blob/master/renoir_tuning_utility/renoir_tuning_utility/SystemMonitor.cs)
 
 # Selection of the right values
 
