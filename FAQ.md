@@ -19,7 +19,7 @@ Well, that's not a problem with RyzenAdj itself but probably your ACPI table or 
 ## Temperature or Power limit does not work
 Check if your limit got applied by inspect the PTable values.
 - Windows: use the monitor checkbox on [Renoir-Mobile-Tuning](https://github.com/sbski/Renoir-Mobile-Tuning)
-- Linux: not supported, [ryzen_smu](https://gitlab.com/leogx9r/ryzen_smu) is the closed solution, but it can only dump the PM Table as binary. Based on the table version you need to extract the values based on known offsets: https://github.com/sbski/Renoir-Mobile-Tuning/blob/master/renoir_tuning_utility/renoir_tuning_utility/SystemMonitor.cs
+- Linux: [ryzen_smu](https://gitlab.com/leogx9r/ryzen_smu) has a [scripts/monitor_cpu.py](https://gitlab.com/leogx9r/ryzen_smu/-/blob/master/scripts/monitor_cpu.py) but you may need to change it a bit to find the values referenced in this guide. Here is the offset of all referenced values [SystemMonitor.cs](https://github.com/sbski/Renoir-Mobile-Tuning/blob/master/renoir_tuning_utility/renoir_tuning_utility/SystemMonitor.cs)
 
 If your custom limit value is reported in PTable, but it shows that current value is below custom limit definition
 - you maybe hitting other limits reported by PTable
