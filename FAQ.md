@@ -1,7 +1,7 @@
 ## Is Ryzen Desktop supported?
 Because most Desktop motherboards have possibilities to properly tweak all limits, this project does focus on mobile platforms with limited BIOS options.
 
-Please use [ZenStates](https://github.com/irusanov/ZenStates) or [ZenStates-Linux](https://github.com/irusanov/ZenStates-Linux) instead because it is focused on Desktop support.
+Please use your BIOS or Ryzen Master. If both do not work for you, have a look on [ZenStates](https://github.com/irusanov/ZenStates) or [ZenStates-Linux](https://github.com/irusanov/ZenStates-Linux) these are focused on Desktop support.
 
 If you have a good reason to not use ZenStates, please tell us. Compelling reasons could convince us to spend time porting something over from ZenStates to RyzenAdj.
 
