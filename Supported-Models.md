@@ -41,6 +41,7 @@ The following processors was used to create the support matrix
 - R5 2500U
 - R7 2700U
 - Ryzen Embedded V1000
+- 2400G
 ## [Picasso](https://en.wikichip.org/wiki/amd/cores/picasso) (Zen+)
 ## [Dali](https://en.wikichip.org/wiki/amd/cores/dali) (Zen)
 ## [Renoir](https://en.wikichip.org/wiki/amd/cores/renoir) (Zen 2)
