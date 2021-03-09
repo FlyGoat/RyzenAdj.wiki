@@ -1,8 +1,8 @@
 # CPU Family Support Matrix
 
 * ✅ Supported
-* ☑ Supported but not tested, help needed
-* ⚠ Supported but no effect (some does at least change the PM Table reading)
+* ☑ Supported, but not tested, help needed
+* ⚠ Supported, but no effect (some does at least change the PM Table reading)
 * ⛔ Not Supported
 
 |                         | Raven | Picasso | Dali | Renoir | Lucienne | Cezanne |
@@ -13,12 +13,12 @@
 | slow-time               | ✅ | ✅ | ☑ | ✅ | ☑ | ☑ |
 | stapm-time              | ✅ | ✅ | ☑ | ⚠ | ☑ | ☑ |
 | tctl-temp               | ✅ | ✅ | ☑ | ✅ | ☑ | ☑ |
-| vrm-current             | ☑ | ☑ | ☑ | ✅ | ☑ | ☑ |
-| vrmsoc-current          | ☑ | ☑ | ☑ | ✅ | ☑ | ☑ |
-| vrmmax-current          | ☑ | ☑ | ☑ | ✅ | ☑ | ☑ |
-| vrmsocmax-current       | ☑ | ☑ | ☑ | ✅ | ☑ | ☑ |
-| psi0-current            | ☑ | ☑ | ☑ | ⚠ | ☑ | ☑ |
-| psi0soc-current         | ☑ | ☑ | ☑ | ⚠ | ☑ | ☑ |
+| vrm-current             | ✅ | ☑ | ☑ | ✅ | ☑ | ☑ |
+| vrmsoc-current          | ✅ | ☑ | ☑ | ✅ | ☑ | ☑ |
+| vrmmax-current          | ✅ | ☑ | ☑ | ✅ | ☑ | ☑ |
+| vrmsocmax-current       | ✅ | ☑ | ☑ | ✅ | ☑ | ☑ |
+| psi0-current            | ✅ | ☑ | ☑ | ⚠ | ☑ | ☑ |
+| psi0soc-current         | ✅ | ☑ | ☑ | ⚠ | ☑ | ☑ |
 | max-socclk-frequency    | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
 | min-socclk-frequency    | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
 | max-fclk-frequency      | ✅ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
