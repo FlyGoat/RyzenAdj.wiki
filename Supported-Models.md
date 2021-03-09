@@ -7,7 +7,7 @@
 
 |                         | Raven | Picasso | Dali | Renoir | Lucienne | Cezanne |
 |-------------------------|----|----|----|----|----|----|
-| stapm-limit             | ✅ | ✅ | ☑ | ✅ | ☑ | ☑ |
+| stapm-limit             | ✅ | ✅ | ☑ | ⚠ | ☑ | ☑ |
 | fast-limit              | ✅ | ✅ | ☑ | ✅ | ☑ | ☑ |
 | slow-limit              | ✅ | ✅ | ☑ | ✅ | ☑ | ☑ |
 | slow-time               | ✅ | ✅ | ☑ | ✅ | ☑ | ☑ |
@@ -33,6 +33,28 @@
 | apu-skin-temp           | ⛔ | ⛔ | ⛔ | ✅ | ☑ | ☑ |
 | dgpu-skin-temp          | ⛔ | ⛔ | ⛔ | ☑ | ☑ | ☑ |
 | apu-slow-limit          | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ☑ |
+
+## Details for ⚠
+### Raven gfxclk
+- command is accepted
+- no value change can be found or measured on 2500U
+- maybe it does only work on Desktop Raven with Radeon RX Vega 11 combined with an overclocking B chipset
+
+### Renoir stapm-limit
+- command is accepted
+- value does change, but gets directly overwritten by current active limit (fast-limit, slow-limit, or other)
+
+### Renoir stapm-time
+- command is accepted
+- no value change can be found or measured on PRO 4750U
+
+### Renoir psi0
+- command is accepted
+- value does change, default limit is 0 and the psi0 usage does always report 0 on PRO 4750U
+
+### Renoir apu-slow-limit
+- command is accepted
+- value does change, but we can not see any difference on PRO 4750U
 
 # Processors of contributors
 The following processors was used to create the support matrix
