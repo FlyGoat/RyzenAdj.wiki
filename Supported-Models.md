@@ -68,6 +68,7 @@ The following processors was used to create the support matrix
 ## [Dali](https://en.wikichip.org/wiki/amd/cores/dali) (Zen)
 ## [Renoir](https://en.wikichip.org/wiki/amd/cores/renoir) (Zen 2)
 - PRO 4750U
+- R7 4800U
 ## [Lucienne](https://en.wikichip.org/wiki/amd/cores/lucienne) (Zen 2)
 ## [Cezanne](https://en.wikichip.org/wiki/amd/cores/cezanne) (Zen 3)
 
@@ -76,3 +77,4 @@ The following processors was used to create the support matrix
 - ThinkPad A485
 - ThinkPad E485/E585
 - ThinkPad T14s
+- Lenovo Yoga14s ARE 2020 (Chinese Edition)
