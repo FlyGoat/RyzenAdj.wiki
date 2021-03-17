@@ -7,16 +7,16 @@
 
 |                         | Raven | Picasso | Dali | Renoir | Lucienne | Cezanne |
 |-------------------------|----|----|----|----|----|----|
-| stapm-limit             | ✅ | ✅ | ☑ | ⚠ | ☑ | ☑ |
-| fast-limit              | ✅ | ✅ | ☑ | ✅ | ☑ | ☑ |
-| slow-limit              | ✅ | ✅ | ☑ | ✅ | ☑ | ☑ |
-| slow-time               | ✅ | ✅ | ☑ | ✅ | ☑ | ☑ |
-| stapm-time              | ✅ | ✅ | ☑ | ⚠ | ☑ | ☑ |
-| tctl-temp               | ✅ | ✅ | ☑ | ✅ | ☑ | ☑ |
-| vrm-current             | ✅ | ☑ | ☑ | ✅ | ☑ | ☑ |
-| vrmsoc-current          | ✅ | ☑ | ☑ | ✅ | ☑ | ☑ |
-| vrmmax-current          | ✅ | ☑ | ☑ | ✅ | ☑ | ☑ |
-| vrmsocmax-current       | ✅ | ☑ | ☑ | ✅ | ☑ | ☑ |
+| stapm-limit             | ✅ | ✅ | ☑ | ⚠ | ☑ | ⚠ |
+| fast-limit              | ✅ | ✅ | ☑ | ✅ | ☑ | ✅ |
+| slow-limit              | ✅ | ✅ | ☑ | ✅ | ☑ | ✅ |
+| slow-time               | ✅ | ✅ | ☑ | ✅ | ☑ | ✅ |
+| stapm-time              | ✅ | ✅ | ☑ | ⚠ | ☑ | ⚠ |
+| tctl-temp               | ✅ | ✅ | ☑ | ✅ | ☑ | ✅ |
+| vrm-current             | ✅ | ☑ | ☑ | ✅ | ☑ | ✅ |
+| vrmsoc-current          | ✅ | ☑ | ☑ | ✅ | ☑ | ✅ |
+| vrmmax-current          | ✅ | ☑ | ☑ | ✅ | ☑ | ✅ |
+| vrmsocmax-current       | ✅ | ☑ | ☑ | ✅ | ☑ | ✅ |
 | psi0-current            | ✅ | ☑ | ☑ | ⚠ | ☑ | ☑ |
 | psi0soc-current         | ✅ | ☑ | ☑ | ⚠ | ☑ | ☑ |
 | max-socclk-frequency    | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
@@ -29,9 +29,9 @@
 | min-lclk                | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
 | max-gfxclk              | ⚠ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
 | min-gfxclk              | ⚠ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
-| prochot-deassertion-ramp| ☑ | ☑ | ☑ | ✅ | ☑ | ☑ |
-| apu-skin-temp           | ⛔ | ⛔ | ⛔ | ✅ | ☑ | ☑ |
-| dgpu-skin-temp          | ⛔ | ⛔ | ⛔ | ☑ | ☑ | ☑ |
+| prochot-deassertion-ramp| ☑ | ☑ | ☑ | ✅ | ☑ | ✅ |
+| apu-skin-temp           | ⛔ | ⛔ | ⛔ | ✅ | ☑ | ✅ |
+| dgpu-skin-temp          | ⛔ | ⛔ | ⛔ | ☑ | ☑ | ✅ |
 | apu-slow-limit          | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ☑ |
 
 ## Details for ⚠
@@ -40,11 +40,11 @@
 - no value change can be found or measured on 2500U
 - maybe it does only work on Desktop Raven with Radeon RX Vega 11 combined with an overclocking B chipset
 
-### Renoir stapm-limit
+### Renoir / Cezanne stapm-limit
 - command is accepted
 - value does change, but gets directly overwritten by current active limit (fast-limit, slow-limit, or other)
 
-### Renoir stapm-time
+### Renoir / Cezanne stapm-time
 - command is accepted
 - no value change can be found or measured on PRO 4750U
 
@@ -71,6 +71,7 @@ The following processors was used to create the support matrix
 - R7 4800U
 ## [Lucienne](https://en.wikichip.org/wiki/amd/cores/lucienne) (Zen 2)
 ## [Cezanne](https://en.wikichip.org/wiki/amd/cores/cezanne) (Zen 3)
+- 5800HS
 
 # Laptop/Motherboards
 - HP db-series
@@ -78,3 +79,4 @@ The following processors was used to create the support matrix
 - ThinkPad E485/E585
 - ThinkPad T14s
 - Lenovo Yoga14s ARE 2020 (Chinese Edition)
+- ASUS ROG Flow X13
