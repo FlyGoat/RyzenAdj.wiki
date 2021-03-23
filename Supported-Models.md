@@ -33,6 +33,7 @@
 | apu-skin-temp           | ⛔ | ⛔ | ⛔ | ✅ | ☑ | ✅ |
 | dgpu-skin-temp          | ⛔ | ⛔ | ⛔ | ☑ | ☑ | ✅ |
 | apu-slow-limit          | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ☑ |
+| skin-temp-limit         | ⛔ | ⛔ | ⛔ | ✅ | ☑ | ✅ |
 
 ## Details for ⚠
 ### Raven gfxclk
