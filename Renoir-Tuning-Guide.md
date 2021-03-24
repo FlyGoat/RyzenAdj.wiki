@@ -92,6 +92,7 @@ Same thing like `STT Limit APU`(--apu-skin-temp) but only useful for devices wit
 
 ## --skin-temp-limit
 Controls the power limit used if temperature is over `STT Limit APU`(--apu-skin-temp) or `STT Limit dGPU`(--dgpu-skin-temp) to avoid to high temperatures on the device surface. This value should allow your device to reduce the surface temperature. For that reason this value needs to be below the real cooling capabilities of your device.
+Do not use to high values here, if it is to high, your device will not be able to controll the skin temperature. 
 
 ## --apu-slow-limit / PPT Limit APU
 You can change the reported pm table value on Renoir, but on my device usage power is always reported as 0, so it doesn't do anything.
