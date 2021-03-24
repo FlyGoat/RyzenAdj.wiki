@@ -96,5 +96,9 @@ Do not use to high values here, if it is to high, your device will not be able t
 
 Value need to be lower then `PPT Limit Slow`(--slow-limit) to make sense.
 
+This value is not part of the Renoir Ptable. If you want to know which value was defined by the manufactor or your device, you need to find it out by testing it. You could set `STT Limit APU`(--apu-skin-temp) to 20°C then you can see the default value in power usage monitoring. 
+
+For my device it was 15W, which is very close to my `PPT Limit Slow`(--slow-limit) so it is already fitting very well. I did not need to change it, instead I raised `STT Limit APU`(--apu-skin-temp)
+
 ## --apu-slow-limit / PPT Limit APU
 You can change the reported pm table value on Renoir, but on my device usage power is always reported as 0, so it doesn't do anything.
