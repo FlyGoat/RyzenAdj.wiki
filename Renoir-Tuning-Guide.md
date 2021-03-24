@@ -4,7 +4,7 @@ How to properly remove limits on your Mobile Renoir
 Search a tool which does give you access to the complete PM Table.
 
 If you are on Windows tools like HWiNFO doesn’t show you all needed values. 
-- [Renoir Mobile Tuning](https://github.com/sbski/Renoir-Mobile-Tuning) from @sbski is recommended for limit monitoring.
+- [Renoir Mobile Tuning](https://github.com/sbski/Renoir-Mobile-Tuning) from @sbski is recommended for advanced limit monitoring because it expose much more values than AMD uProf and this documentation is based on Renoir Mobile Tuning Ptable labels.
 - [HWiNFO](https://www.hwinfo.com/) does a great job in logging temperature and proc-hot problems.
 
 For Linux, you need some special things too
@@ -92,7 +92,9 @@ Same thing like `STT Limit APU`(--apu-skin-temp) but only useful for devices wit
 
 ## --skin-temp-limit
 Controls the power limit used if temperature is over `STT Limit APU`(--apu-skin-temp) or `STT Limit dGPU`(--dgpu-skin-temp) to avoid to high temperatures on the device surface. This value should allow your device to reduce the surface temperature. For that reason this value needs to be below the real cooling capabilities of your device.
-Do not use to high values here, if it is to high, your device will not be able to controll the skin temperature. 
+Do not use to high values here, if it is to high, your device will not be able to controll the skin temperature.
+
+Value need to be lower then `PPT Limit Slow`(--slow-limit) to make sense.
 
 ## --apu-slow-limit / PPT Limit APU
 You can change the reported pm table value on Renoir, but on my device usage power is always reported as 0, so it doesn't do anything.
