@@ -90,7 +90,8 @@ Unfortunately you cannot change the temperature power limit. My device uses 15W 
 ## --dgpu-skin-temp / STT Limit dGPU
 Same thing like `STT Limit APU`(--apu-skin-temp) but only useful for devices with dedicated GPU
 
+## --skin-temp-limit
+Controls the power limit used if temperature is over `STT Limit APU`(--apu-skin-temp) or `STT Limit dGPU`(--dgpu-skin-temp) to avoid to high temperatures on the device surface. This value should allow your device to reduce the surface temperature. For that reason this value needs to be below the real cooling capabilities of your device.
+
 ## --apu-slow-limit / PPT Limit APU
 You can change the reported pm table value on Renoir, but on my device usage power is always reported as 0, so it doesn't do anything.
-
-On my device it is 15W, so at first it did look like my hidden skin temp power limit. But it isn't. Raising to 20W doesn't affect my hidden 15W skin temp power limit.
