@@ -16,17 +16,18 @@ Some users reported that the settings of RyzenAdj aren't constant. The power lim
 
 Well, that's not a problem with RyzenAdj itself but probably your ACPI table or EC or AMD SMU itself. Since the RyzenAdj is doing basically identical with what DSDT injection did. There must be something that is fighting against your adjustments.
 
-## Temperature or Power limit does not work
-Check if your limit got applied by inspect the PTable values.
-- Windows: use the monitor checkbox on [Renoir-Mobile-Tuning](https://github.com/sbski/Renoir-Mobile-Tuning)
-- Linux: [ryzen_smu](https://gitlab.com/leogx9r/ryzen_smu) has a [scripts/monitor_cpu.py](https://gitlab.com/leogx9r/ryzen_smu/-/blob/master/scripts/monitor_cpu.py) but you may need to change it a bit to find the values referenced in our descriptions. Here is the offset of all referenced values [SystemMonitor.cs](https://github.com/sbski/Renoir-Mobile-Tuning/blob/master/renoir_tuning_utility/renoir_tuning_utility/SystemMonitor.cs)
+Execute `ryzenAdj --info` from time to time to check if your limits are still in place.
 
-If your custom limit value is reported in PTable, but it shows that current value is below custom limit definition
-- you maybe hitting other limits reported by PTable
-- or you are hitting hidden limits which are not reported by PTable 
+## Temperature or Power limit does not work
+Check if your limit got applied by inspect the power metric table values
+- `ryzenAdj --info`
+
+If your custom limit value is reported in PMTable, but it shows that the actual value is below your custom limit definition
+- you maybe hitting other limits reported by PMTable, run a benchmark and execute `ryzenAdj --info` during peak load to check which limit is holding you back
+- or you are hitting hidden limits which are not reported by PMTable
 - Maybe ACPI/EC is pulling the limit. Probably ACPI edit or other hacks can disable this limit. But we don't cover these types of hacks here.
 
-If your custom limit value is not shown in the PTable
+If your custom limit value is not shown in the PMTable
 - your command did not work because it is not supported by your device
 - or value got already overwritten by something else
 
@@ -39,14 +40,17 @@ RyzenAdj intends to be utility to adjust CPU power management settings.
 You may check nbfc and other tools.
 
 ## Would it be possible to reset values without restart?
-No, because we can not read out the default values. Default values get set during boot process via BIOS. But anything can overwrite these values like for example when you change to battery power some values already get overwritten.
+No because we don't know if something did already change the limits. You can output the actual limits with `ryzenAdj --info`
+It is not possible to read the real default values. Default values get set during boot process via BIOS. But anything can overwrite these values like for example when you change to battery power some values already get overwritten.
 
-It is only possible to read the current limits from PTable, but we don't care about monitoring right now. Which means we don't have any PTable implementation at all. But even if we would have it, PTable is not enough for a reset feature because:
-- PTable does not have values for all adjustment options
-- risk is high that some options does not work on all possible plattforms, so reset will always be an incomplete which raises wrong expectations by the user
-- PTable does exist in multiple versions, readout errors could lead into setting wrong. Or more clearly setting random values totally uncontrolled by the user which could harm your system even more.
+It is only possible to read the actual limits from PMTable. But we will not implement any kind of automatic reset functionality because:
+- PMTable does not have values for all adjustment options
+- a reset function raises wrong expectations by the user. There is always a risk that some option does not work on all possible platforms, so reset will always be incomplete, 
+- PMTable does exist in multiple versions, readout errors could lead into wrong resets. Or more clearly setting random values totally uncontrolled by the user which could harm your system even more.
 
-For limit monitoring we would suggest to checkout [Renoir-Mobile-Tuning](https://github.com/sbski/Renoir-Mobile-Tuning) you can use this to write down your old limits as well. But it is more easy to just restart your system to apply default values.
+It is more easy to just restart your system to apply default values. Or just run `ryzenAdj --info` before adjusting anything and write down what values are default.
+
+We did include python examples for PM Table monitoring as well.
 
 ## Error Message pcilib: sysfs_write: write failed: Operation not permitted
 Try to turn off secure boot.
