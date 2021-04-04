@@ -1,11 +1,11 @@
 How to properly remove limits on your Mobile Renoir
 
 # Preparation
-Search a tool which does give you access to the complete PM Table.
+Look for a monitoring tool which does give you access to prochot thermal throttle reason and frequencies. All other values are easy enough to access directly with RyzenAdj PM Table integration.
 
-If you are on Windows tools like HWiNFO doesn’t show you all needed values. 
-- [Renoir Mobile Tuning](https://github.com/sbski/Renoir-Mobile-Tuning) from @sbski is recommended for advanced limit monitoring because it expose much more values than AMD uProf and this documentation is based on Renoir Mobile Tuning Ptable labels.
-- [HWiNFO](https://www.hwinfo.com/) does a great job in logging temperature and proc-hot problems.
+RyzenAdj does have an `--info` and `--dump-table` option. The info option does already contain the most useful values, but I isn't a proper monitoring tool.
+
+If you are on Windows HWiNFO is a perfect addition to the use of `ryzenAdj --info` it is great in monitoring frequency and proc-hot problems. For all other usecases the info option is good enough.
 
 For Linux, you need some special things too
 - [ryzen_smu](https://gitlab.com/leogx9r/ryzen_smu) has a [scripts/monitor_cpu.py](https://gitlab.com/leogx9r/ryzen_smu/-/blob/master/scripts/monitor_cpu.py) 
@@ -13,7 +13,9 @@ For Linux, you need some special things too
 
 # Selection of the right values
 
-Before we talk about handling of battery management, multiple power profiles or unexpected value resets from hidden software, you should at first check which values actually need to be changed.  
+Before we talk about handling of battery management, multiple power profiles or unexpected value resets from hidden software, you should at first check which values actually need to be changed.
+
+To see all of them in action, just run any kind of stress test and execute `ryzenAdj --info` during peak load. Execute some benchmark and keep track of your score to monitor your optimization progress.
 
 ## --stapm-limit / STAPM Limit
 has no effect on Renoir, value gets applied but overwritten by current active limit (fast limit, slow limit, skin temperature power limit)
@@ -23,7 +25,7 @@ Limits your `PPT VALUE FAST`(actual power draw)
 
 Your maximum boost limit, in easy words: Power Limit for X amount of seconds `SlowPPTTimeConstant`(--slow-time).
 
-But actually it is only used if `PPT VALUE SLOW` does not hit `PPT LIMIT SLOW`
+But actually, it is only used if `PPT VALUE SLOW` does not hit `PPT LIMIT SLOW`
 - `PPT VALUE SLOW` (average power draw) gets controlled by `SlowPPTTimeConstant`(--slow-time) 
 - `PPT VALUE FAST` is the current power draw
 
@@ -32,28 +34,28 @@ Limits your `PPT VALUE SLOW`(average power draw)
 
 Don’t use to high values for your average power draw, or otherwise you will lose your boost performance.
 
-You should select a value which results into long time temperatures 10°C or 20°C below your maximum temperature, to get 10-20°C temperature headroom for boosting, this will make your system more responsive after a high demanding load is done.
+You should select a value which results into long-time temperatures 10°C or 20°C below your maximum temperature, to get 10-20°C temperature headroom for boosting, this will make your system more responsive after a high demanding load is done.
 
 ## --slow-time / SlowPPTTimeConstant
 Time does control how long you are able to use the `PPT LIMIT FAST`(--fast-limit)
-But it doesn’t tell that boost does last exactly X amount of seconds. Instead, the amount of seconds is used for the average power draw calculation `PPT VALUE SLOW`. So basically it tells how many old power consumption values are used to calculate your average power draw. The larger this value gets the longer it takes to push the average value of `PPT VALUE SLOW` to `PPT LIMIT SLOW`(--slow-limit).
+But it doesn’t tell that boost does last exactly X amount of seconds. Instead, the amount of seconds is used for the average power draw calculation `PPT VALUE SLOW`. So basically, it tells how many old power consumption values are used to calculate your average power draw. The larger this value gets the longer it takes to push the average value of `PPT VALUE SLOW` to `PPT LIMIT SLOW`(--slow-limit).
 
 ## --stapm-time / StampTimeConstant
 has no effect on Renoir, value doesn’t even get applied to the PM table
 
-That's a shame because a 2nd time would be very nice to control long time heat soak. Without this we have to turn down our `PPT LIMIT SLOW`(--slow-limit) to support a little bit of temperature headroom for boosting. This planned temperature headroom is basically wasted performance. I'm not sure if other AMD platforms do support --stapm-limit and --stapm-time as 2nd long time control.
+That's a shame because a 2nd time would be very nice to control long-time heat soak. Without this, we have to turn down our `PPT LIMIT SLOW`(--slow-limit) to support a little bit of temperature headroom for boosting. This planned temperature headroom is basically wasted performance. I'm not sure if other AMD platforms do support --stapm-limit and --stapm-time as 2nd long-time control.
 
-But for me, it does make sense to not have a 2nd long time control. I just would not know how this could improve the ability to have turbo after a long period of system load. In my opinion A 2nd average power consumption, long enough to consider heat soak of the whole device, would be very similar to --tctl-temp. Maybe this is a question for a thermodynamic engineer.
+But for me, it does make sense to not have a 2nd long-time control. I just would not know how this could improve the ability to have turbo after a long period of system load. In my opinion, A 2nd average power consumption, long enough to consider heat soak of the whole device, would be very similar to --tctl-temp. Maybe this is a question for a thermodynamic engineer.
 
 ## --tctl-temp / THM Limit (Core, GFX, SOC)
-Put your temperature target here. But be careful there is a hidden prochot failsafe thermal limit.
-If you do select to high values, proc-hot gets triggered and limit your CPU power below 4W, which nearly freezes the system. So your number 1 goal should be proc-hot prevention, because all the small tuning gains means nothing, if the overall system experience does suck.
+Put your temperature target here. But be careful there is a hidden prochot fail-safe thermal limit.
+If you do select to high values, proc-hot gets triggered and limit your CPU power below 4W, which nearly freezes the system. So, your number 1 goal should be proc-hot prevention because all the small tuning gains means nothing, if the overall system experience does suck.
 
-For example 
+For example: 
 - my device has a max temp of 100, if I enter 102°C only 100 gets applied.
 - I guess my prochot is around 102-105°C, you might guess you are safe with 100°C? Wrong!
 - Sustained workloads are fine, temperature get managed to stay between 99.9 to 100.3
-- Workload demand spikes are not fine, because the thermal management has a little delay around 1000ms. And this is a problem with extreme changes in workload. Even with sensor polling of only 2000ms I could get single readings of 103°C, proc-hot gets triggered and the whole system gets limited to 4W for some seconds
+- Workload demand spikes are not fine because the thermal management has a little delay around 1000ms. And this is a problem with extreme changes in workload. Even with sensor polling of only 2000ms I could get single readings of 103°C, proc-hot gets triggered and the whole system gets limited to 4W for some seconds
 - Using 97°C did fix the proc-hot issue for transient workloads
 
 Because the prochot temperature limit is unknown you need to monitor if this limit got applied during an unexpected system slowdown. HWiNFO has a Value for this `Thermal Throttling (PROCHOT EXT)` and `Thermal Throttling (PROCHOT CPU)`. Lower your thermal Limit step by step untill you don't get prochot limits anymore.
@@ -85,18 +87,18 @@ I did then a run with 20 000 which does cool down my laptop very fast because fo
 ## --apu-skin-temp / STT Limit APU
 There is an industry standard for maximum permitted surface temperature of electronic devices. I guess for that reason Renoir got a new thermal limit "skin temperature". In HWiNFO you will find a "CPU Skin Temperature" value, this option controls the limit for it. The readings of this sensor does get really close to the actual surface temperature hotspot of my device. This is one of the hidden values which do cause unexpected system slowdowns. If you know where you shouldn’t touch your laptop you can raise this temperature to 50°C or 55°C
 But don’t go crazy with this value, some devices may rely on it as workaround for wrong material selection.
-Unfortunately you cannot change the temperature power limit. My device uses 15W limit for over skin temperature protection.
+Unfortunately, you cannot change the temperature power limit. My device uses 15W limit for over skin temperature protection.
 
 ## --dgpu-skin-temp / STT Limit dGPU
 Same thing like `STT Limit APU`(--apu-skin-temp) but only useful for devices with dedicated GPU
 
 ## --skin-temp-limit
-Controls the power limit used if temperature is over `STT Limit APU`(--apu-skin-temp) or `STT Limit dGPU`(--dgpu-skin-temp) to avoid to high temperatures on the device surface. This value should allow your device to reduce the surface temperature. For that reason this value needs to be below the real cooling capabilities of your device.
-Do not use to high values here, if it is to high, your device will not be able to controll the skin temperature.
+Controls the power limit used if temperature is over `STT Limit APU`(--apu-skin-temp) or `STT Limit dGPU`(--dgpu-skin-temp) to avoid to high temperatures on the device surface. This value should allow your device to reduce the surface temperature. For that reason, this value needs to be below the real cooling capabilities of your device.
+Do not use to high values here, if it is too high, your device will not be able to control the skin temperature.
 
-Value need to be lower then `PPT Limit Slow`(--slow-limit) to make sense.
+Value need to be lower than `PPT Limit Slow`(--slow-limit) to make sense.
 
-This value is not part of the Renoir Ptable. If you want to know which value was defined by the manufactor or your device, you need to find it out by testing it. You could set `STT Limit APU`(--apu-skin-temp) to 20°C then you can see the default value in power usage monitoring. 
+This value is not part of the Renoir Ptable. If you want to know which value was defined by the manufacture or your device, you need to find it out by testing it. You could set `STT Limit APU`(--apu-skin-temp) to 20°C then you can see the default value in power usage monitoring. 
 
 For my device it was 15W, which is very close to my `PPT Limit Slow`(--slow-limit) so it is already fitting very well. I did not need to change it, instead I raised `STT Limit APU`(--apu-skin-temp)
 
