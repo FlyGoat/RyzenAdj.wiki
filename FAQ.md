@@ -52,6 +52,19 @@ It is more easy to just restart your system to apply default values. Or just run
 
 We did include python examples for PM Table monitoring as well.
 
+## How to fix the boost delay issue?
+This is a battery only topic. You may have heard about that AMD Notebooks are running slow in the first 10s. That's true for at least Zen+ and Zen2.
+You can use the `--max-performance` option to load the AC-Power Profile. On most devices this will only change the boost delay.
+AMD did introduce it because at the start of any workload CPU doesn't know if you do some heavy number crunching or if it is just refresh of all your communication apps. To avoid unnecessary boosts, the most efficient way is to limit the CPU clock between 1500Mhz and 3000Mhz. AMD choose 2400Mhz for Zen+ and 2500Mhz for Zen2.
+
+## Can I use --max-performance while on Cable?
+`--max-performance` is basically the cable power profile, it would not make sense to set this option for usage while on AC power source. Your Laptop does already set it automatically.
+
+## Does --power-saving improve battery runtime?
+No, it doesn't because your laptop does set this option automatically each time you unplug the power cord. So technical it does, but you don't need to set it because it gets set automatically.
+
+But if you are running on cable, you might want to use it. It is possible to enable this battery tuning mode while connected to AC power source. It does cut your idle power consumption in half. So on things like youtube or other light workloads your system will run cooler, and you are doing something for the environment. The downside is a minor performance reduction in the first 10 seconds of each workload. After 10s of load you are back at peak performance.
+
 ## Error Message pcilib: sysfs_write: write failed: Operation not permitted
 Try to turn off secure boot.
 
