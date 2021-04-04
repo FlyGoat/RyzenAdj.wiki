@@ -39,7 +39,7 @@
 ### Raven gfxclk
 - command is accepted
 - no value change can be found or measured on 2500U
-- maybe it does only work on Desktop Raven with Radeon RX Vega 11 combined with an overclocking B chipset
+- on some devices it will work if you avoid using frequencies multiple of 10. Play around with values like 917, and it may work.
 
 ### Renoir / Cezanne stapm-limit
 - command is accepted
@@ -55,7 +55,7 @@
 
 ### Renoir apu-slow-limit
 - command is accepted
-- value does change, but we can not see any difference on PRO 4750U
+- value does change, but we cannot see any difference on PRO 4750U
 
 # Processors of contributors
 The following processors was used to create the support matrix
