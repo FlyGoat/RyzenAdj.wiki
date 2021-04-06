@@ -104,3 +104,27 @@ For my device it was 15W, which is very close to my `PPT Limit Slow`(--slow-limi
 
 ## --apu-slow-limit / PPT Limit APU
 You can change the reported pm table value on Renoir, but on my device usage power is always reported as 0, so it doesn't do anything.
+
+## --power-saving (DC-Mode-Tune with boost delay)
+On Zen2 it does limit the clock to 2500 Mhz for about 10 seconds, on Zen+ it does limit to 2400 Mhz.
+
+This feature was introduced to reduce the idle power consumption and improves the idle battery runtime. If you have a lot of wasteful background apps, it could cut the package power consumption in half from 4W to 2W.
+
+It gets automatically set if you unplug the power cable. On most devices it does set 4 different clock parameters to a threshold of 95%. Which means it does take around 10 seconds until you get the full boost. We are not sure what else is included in this DC-Mode power saving profile.
+
+Because it gets automatically set on battery, it is only useful to use this option if you like to save power while on AC Power Source. You don't need to apply it manually while on battery.
+
+If you care about the environment, using this on AC power source is most effective on non-continuous workloads. Even watching hardware accelerated videos or reading webpages are sometimes considered as idle for the CPU and will have a noticeable effect on the power draw. You can even use it to get your notebook a bit cooler and quieter in these easy workloads.
+
+
+## --max-Performance (AC-Mode-Tune without boost delay)
+This does have an effect on how fast you reach your max boost clock. It is the opposite of the `--power-saving` option. Only one of them can be applied.
+
+It gets automatically set if you plug your power cable in. On most devices it does set 4 different clock parameters to a threshold of 50%. Which means it does get the full boost quickly. We are not sure what else is included in this AC-Mode performance profile.
+
+Because it gets automatically set on AC, it is only useful to use this option if you like to improve the responsiveness while on Battery. You don't need to apply it manually if your AC power adapter is connected.
+
+Gaming is not affected by the boost delay because you have a constant load on the CPU.
+
+If your use-case jumps a lot between idle and load, then you could see up to 50% improvement using `--max-Performance` on battery. But you will trade some of your idle battery runtime, so it is best to use this option it only on demand.
+
