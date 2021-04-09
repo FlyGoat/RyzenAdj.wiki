@@ -130,3 +130,4 @@ Gaming is not affected by the boost delay because you have a constant load on th
 
 If your use-case jumps a lot between idle and load, then you could see up to 50% improvement using `--max-performance` on battery. But you will trade some of your idle battery runtime, so it is best to use this option it only on demand.
 
+<img src="images/acmode_singlecore.png">
