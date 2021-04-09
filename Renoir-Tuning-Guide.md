@@ -117,7 +117,7 @@ Because it gets automatically set on battery, it is only useful to use this opti
 If you care about the environment, using this on AC power source is most effective on non-continuous workloads. Even watching hardware accelerated videos or reading webpages are sometimes considered as idle for the CPU and will have a noticeable effect on the power draw. You can even use it to get your notebook a bit cooler and quieter in these easy workloads.
 
 
-## --max-Performance (AC-Mode-Tune without boost delay)
+## --max-performance (AC-Mode-Tune without boost delay)
 This does have an effect on how fast you reach your max boost clock. It is the opposite of the `--power-saving` option. Only one of them can be applied.
 
 It gets automatically set if you plug your power cable in. On most devices it does set 4 different clock parameters to a threshold of 50%. Which means it does get the full boost quickly. We are not sure what else is included in this AC-Mode performance profile.
