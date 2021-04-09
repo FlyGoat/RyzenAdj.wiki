@@ -58,7 +58,7 @@ For example:
 - Workload demand spikes are not fine because the thermal management has a little delay around 1000ms. And this is a problem with extreme changes in workload. Even with sensor polling of only 2000ms I could get single readings of 103°C, proc-hot gets triggered and the whole system gets limited to 4W for some seconds
 - Using 97°C did fix the proc-hot issue for transient workloads
 
-Because the prochot temperature limit is unknown you need to monitor if this limit got applied during an unexpected system slowdown. HWiNFO has a Value for this `Thermal Throttling (PROCHOT EXT)` and `Thermal Throttling (PROCHOT CPU)`. Lower your thermal Limit step by step untill you don't get prochot limits anymore.
+Because the prochot temperature limit is unknown you need to monitor if this limit got applied during an unexpected system slowdown. HWiNFO has a Value for this `Thermal Throttling (PROCHOT EXT)` and `Thermal Throttling (PROCHOT CPU)`. Lower your thermal Limit step by step until you don't get prochot limits anymore. Each vendor can define the prochot limit differently, which means you can't follow recommendations and have to monitor it for your devices until you manage to avoid it.
 
 ## --vrm-current / TDC Limit VDD
 You need to change this limit only if PM Table does report this value as reason for not reaching your target package wattage
@@ -126,5 +126,5 @@ Because it gets automatically set on AC, it is only useful to use this option if
 
 Gaming is not affected by the boost delay because you have a constant load on the CPU.
 
-If your use-case jumps a lot between idle and load, then you could see up to 50% improvement using `--max-Performance` on battery. But you will trade some of your idle battery runtime, so it is best to use this option it only on demand.
+If your use-case jumps a lot between idle and load, then you could see up to 50% improvement using `--max-performance` on battery. But you will trade some of your idle battery runtime, so it is best to use this option it only on demand.
 
