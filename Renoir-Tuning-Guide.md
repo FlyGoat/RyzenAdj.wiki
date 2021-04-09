@@ -18,7 +18,9 @@ Before we talk about handling of battery management, multiple power profiles or 
 To see all of them in action, just run any kind of stress test and execute `ryzenAdj --info` during peak load. Execute some benchmark and keep track of your score to monitor your optimization progress.
 
 ## --stapm-limit / STAPM Limit
-has no effect on Renoir, value gets applied but overwritten by current active limit (fast limit, slow limit, skin temperature power limit)
+has no effect on Renoir if STTv2 is enabled (default). STT does overwrite STAPM Limit with FAST Limit or if STT detects over-temperature the STT power value (`--skin-temp-limit`) gets applied on STAPM.
+
+<img src="images/STAPM_STT_1.png" width="448"> <img src="images/STAPM_STT_2.png" width="448">
 
 ## --fast-limit / PPT Limit Fast
 Limits your `PPT VALUE FAST`(actual power draw)
