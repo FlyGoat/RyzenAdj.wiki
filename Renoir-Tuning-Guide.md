@@ -31,6 +31,8 @@ But actually, it is only used if `PPT VALUE SLOW` does not hit `PPT LIMIT SLOW`
 - `PPT VALUE SLOW` (average power draw) gets controlled by `SlowPPTTimeConstant`(--slow-time) 
 - `PPT VALUE FAST` is the current power draw
 
+<img src="images/PPT_FAST.png">
+
 ## --slow-limit / PPT Limit Slow
 Limits your `PPT VALUE SLOW`(average power draw)
 
@@ -61,6 +63,8 @@ For example:
 - Using 97°C did fix the proc-hot issue for transient workloads
 
 Because the prochot temperature limit is unknown you need to monitor if this limit got applied during an unexpected system slowdown. HWiNFO has a Value for this `Thermal Throttling (PROCHOT EXT)` and `Thermal Throttling (PROCHOT CPU)`. Lower your thermal Limit step by step until you don't get prochot limits anymore. Each vendor can define the prochot limit differently, which means you can't follow recommendations and have to monitor it for your devices until you manage to avoid it.
+
+<img src="images/Prochot.png">
 
 ## --vrm-current / TDC Limit VDD
 You need to change this limit only if PM Table does report this value as reason for not reaching your target package wattage
