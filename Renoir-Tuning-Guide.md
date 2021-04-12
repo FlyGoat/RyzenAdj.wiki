@@ -22,7 +22,7 @@ To see all of them in action, just run any kind of stress test and execute `ryze
   * [--slow-limit / PPT Limit Slow](#--slow-limit---ppt-limit-slow)
   * [--slow-time / SlowPPTTimeConstant](#--slow-time---slowppttimeconstant)
   * [--stapm-time / StampTimeConstant](#--stapm-time---stamptimeconstant)
-  * [--tctl-temp / THM Limit (Core, GFX, SOC)](#--tctl-temp---thm-limit--core--gfx--soc-)
+  * [--tctl-temp / THM Limit (Core, GFX, SOC)](#--tctl-temp--thm-limit-core-gfx-soc)
   * [--vrm-current / TDC Limit VDD](#--vrm-current---tdc-limit-vdd)
   * [--vrmmax-current / EDC Limit VDD](#--vrmmax-current---edc-limit-vdd)
   * [--vrmsoc-current / TDC Limit SoC and --vrmsocmax-current / EDC Limit SoC](#--vrmsoc-current---tdc-limit-soc-and---vrmsocmax-current---edc-limit-soc)
