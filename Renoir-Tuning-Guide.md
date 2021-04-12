@@ -32,8 +32,8 @@ To see all of them in action, just run any kind of stress test and execute `ryze
   * [--dgpu-skin-temp / STT Limit dGPU](#--dgpu-skin-temp--stt-limit-dgpu)
   * [--skin-temp-limit](#--skin-temp-limit)
   * [--apu-slow-limit / PPT Limit APU](#--apu-slow-limit--ppt-limit-apu)
-  * [--power-saving (DC-Mode-Tune with boost delay)](#--power-saving--dc-mode-tune-with-boost-delay-)
-  * [--max-performance (AC-Mode-Tune without boost delay)](#--max-performance--ac-mode-tune-without-boost-delay-)
+  * [--power-saving (DC-Mode-Tune with boost delay)](#--power-saving--dc-mode-tune-with-boost-delay)
+  * [--max-performance (AC-Mode-Tune without boost delay)](#--max-performance--ac-mode-tune-without-boost-delay)
 
 ## --stapm-limit / STAPM Limit
 has no effect on Renoir if STTv2 is enabled (default). STT does overwrite STAPM Limit with FAST Limit or if STT detects over-temperature the STT power value (`--skin-temp-limit`) gets applied on STAPM.
