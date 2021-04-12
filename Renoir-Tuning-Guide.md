@@ -17,6 +17,24 @@ Before we talk about handling of battery management, multiple power profiles or 
 
 To see all of them in action, just run any kind of stress test and execute `ryzenAdj --info` during peak load. Execute some benchmark and keep track of your score to monitor your optimization progress.
 
+  * [--stapm-limit / STAPM Limit](#--stapm-limit---stapm-limit)
+  * [--fast-limit / PPT Limit Fast](#--fast-limit---ppt-limit-fast)
+  * [--slow-limit / PPT Limit Slow](#--slow-limit---ppt-limit-slow)
+  * [--slow-time / SlowPPTTimeConstant](#--slow-time---slowppttimeconstant)
+  * [--stapm-time / StampTimeConstant](#--stapm-time---stamptimeconstant)
+  * [--tctl-temp / THM Limit (Core, GFX, SOC)](#--tctl-temp---thm-limit--core--gfx--soc-)
+  * [--vrm-current / TDC Limit VDD](#--vrm-current---tdc-limit-vdd)
+  * [--vrmmax-current / EDC Limit VDD](#--vrmmax-current---edc-limit-vdd)
+  * [--vrmsoc-current / TDC Limit SoC and --vrmsocmax-current / EDC Limit SoC](#--vrmsoc-current---tdc-limit-soc-and---vrmsocmax-current---edc-limit-soc)
+  * [--psi0-current / PSI0 Limit VDD and --psi0soc-current / PSI0 Limit SoC](#--psi0-current---psi0-limit-vdd-and---psi0soc-current---psi0-limit-soc)
+  * [--prochot-deassertion-ramp](#--prochot-deassertion-ramp)
+  * [--apu-skin-temp / STT Limit APU](#--apu-skin-temp---stt-limit-apu)
+  * [--dgpu-skin-temp / STT Limit dGPU](#--dgpu-skin-temp---stt-limit-dgpu)
+  * [--skin-temp-limit](#--skin-temp-limit)
+  * [--apu-slow-limit / PPT Limit APU](#--apu-slow-limit---ppt-limit-apu)
+  * [--power-saving (DC-Mode-Tune with boost delay)](#--power-saving--dc-mode-tune-with-boost-delay-)
+  * [--max-performance (AC-Mode-Tune without boost delay)](#--max-performance--ac-mode-tune-without-boost-delay-)
+
 ## --stapm-limit / STAPM Limit
 has no effect on Renoir if STTv2 is enabled (default). STT does overwrite STAPM Limit with FAST Limit or if STT detects over-temperature the STT power value (`--skin-temp-limit`) gets applied on STAPM.
 
