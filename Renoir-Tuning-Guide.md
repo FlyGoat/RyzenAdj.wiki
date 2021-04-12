@@ -64,6 +64,7 @@ For example:
 
 Because the prochot temperature limit is unknown you need to monitor if this limit got applied during an unexpected system slowdown. HWiNFO has a Value for this `Thermal Throttling (PROCHOT EXT)` and `Thermal Throttling (PROCHOT CPU)`. Lower your thermal Limit step by step until you don't get prochot limits anymore. Each vendor can define the prochot limit differently, which means you can't follow recommendations and have to monitor it for your devices until you manage to avoid it.
 
+Here is an example why the --tctl-temp is not checked/enforced fast enough and why you need to set it 5-10°C lower than your prochot limit.
 <img src="images/Prochot.png">
 
 ## --vrm-current / TDC Limit VDD
