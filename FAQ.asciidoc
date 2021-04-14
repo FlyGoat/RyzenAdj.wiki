@@ -1,3 +1,10 @@
+:toc: macro
+:toc-title:
+
+toc::[]
+
+# Functional Questions
+
 ## Is Ryzen Desktop supported?
 Because most Desktop motherboards have possibilities to properly tweak all limits, this project does focus on mobile platforms with limited BIOS options.
 
@@ -64,6 +71,8 @@ AMD did introduce it because at the start of any workload CPU doesn't know if yo
 No, it doesn't because your laptop does set this option automatically each time you unplug the power cord. So technical it does, but you don't need to set it because it gets set automatically.
 
 But if you are running on cable, you might want to use it. It is possible to enable this battery tuning mode while connected to AC power source. It does cut your idle power consumption in half. So on things like youtube or other light workloads your system will run cooler, and you are doing something for the environment. The downside is a minor performance reduction in the first 10 seconds of each workload. After 10s of load you are back at peak performance.
+
+# Error Handling
 
 ## Error Message pcilib: sysfs_write: write failed: Operation not permitted
 Try to turn off secure boot.
