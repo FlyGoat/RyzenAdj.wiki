@@ -2,11 +2,15 @@
 ```
 --info                    Show information and most importand power metrics after adjustment
 ```
+Does display some basic information, like versions and CPU family.
+
+Can be used to monitor your limit usage and see which values are holding you back. If you use it before changing any values, you basically find the default values of your device.
 
 # Dump Power Metrics Table
 ```
 --dump-table              Show whole power metric table before and after adjustment
 ```
+Combined with any adjustment this option it is useful to detect problems. If something does overwrite your limits it is difficult to differentiate between adjustments does not work and adjustments got overwritten. The `--dump-table` option can be used to see if the adjustment did change the PM Table entry.
 
 # STAPM
 ```
@@ -64,18 +68,21 @@ More details at [[Renoir-Tuning-Guide#tctl-temp]]
 --vrm-current=<u32>       VRM Current Limit             - TDC LIMIT VDD (mA)
 --vrmsoc-current=<u32>    VRM SoC Current Limit         - TDC LIMIT SoC (mA)
 ```
+Thermal Design Current Limit in mA does define how much current can be used over longer time to avoid VRM overheating.
 
 # EDC Limit
 ```
 --vrmmax-current=<u32>    VRM Maximum Current Limit     - EDC LIMIT VDD (mA)
 --vrmsocmax-current=<u32> VRM SoC Maximum Current Limit - EDC LIMIT SoC (mA)
 ```
+Electrical Design Current Limit in mA is used for peaks in VRM load, even if you are limited by these values for a longer time, you can still have a low average VRM load because EDC does only consider spikes.
 
 # PSI0
 ```
 --psi0-current=<u32>      PSI0 VDD Current Limit (mA)
 --psi0soc-current=<u32>   PSI0 SoC Current Limit (mA)
 ```
+We are not sure what this is doing, I couldn't measure any changes on my Renoir platform if I do reduce these limits.
 
 # Frequency
 ```
@@ -101,13 +108,18 @@ Prochot is a safety feature which kicks in to prevent damage. It does limit your
 
 It is not clear which values do what, but here are some details for Renoir [[Renoir-Tuning-Guide#prochot-deassertion-ramp]]
 
-# AC-Mode / DC Mode
+# AC-Mode / DC-Mode
 ```
 --power-saving     Hidden options to improve power efficiency (is set when AC unplugged): 
                        behavior depends on CPU generation, Device and Manufacture
 --max-performance  Hidden options to improve performance (is set when AC plugged in): 
                        behavior depends on CPU generation, Device and Manufacture
 ```
+
+Each time you change the power source your device will automatically set AC or DC mode to tune some unknown values for power usage.
+We found out that on Zen, Zen+, Zen2 and Zen3 it does change 3-6 Values known as "Setpoint". These are busy thresholds for frequencies and define how fast you the APU does start to boost: Commonly known as boost delay.
+We don't know what else gets tuned, and we don't know if each device does use these modes to change the boost delay.
+
 <img src="images/acmode_singlecore.png" width="960" height="720">
 
 More about what it does on detail on Zen2 can be found here:
