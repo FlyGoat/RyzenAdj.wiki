@@ -95,7 +95,7 @@ Don't work on Zen2 and Zen3 anymore. Some of them are working on Zen and Zen+
 # Prochot
 ```
 --prochot-deassertion-ramp=<u32> Ramp Time After Prochot is Deasserted: 
-                                 limit power based on value, higher values does apply tighter limits after prochot is over
+    limit power based on value, higher values does apply tighter limits after prochot is over
 ```
 Prochot is a safety feature which kicks in to prevent damage. It does limit your CPU to the lowest possible power state.
 
@@ -103,8 +103,10 @@ It is not clear which values do what, but here are some details for Renoir [[Ren
 
 # AC-Mode / DC Mode
 ```
---power-saving     Hidden options to improve power efficiency (is set when AC unplugged): behavior depends on CPU generation, Device and Manufacture
---max-performance  Hidden options to improve performance (is set when AC plugged in): behavior depends on CPU generation, Device and Manufacture
+--power-saving     Hidden options to improve power efficiency (is set when AC unplugged): 
+                       behavior depends on CPU generation, Device and Manufacture
+--max-performance  Hidden options to improve performance (is set when AC plugged in): 
+                       behavior depends on CPU generation, Device and Manufacture
 ```
 <img src="images/acmode_singlecore.png" width="960" height="720">
 
