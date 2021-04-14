@@ -7,16 +7,16 @@
 
 |                         | Raven | Picasso | Dali | Renoir | Lucienne | Cezanne |
 |-------------------------|----|----|----|----|----|----|
-| stapm-limit             | ✅ | ✅ | ☑ | ⚠ | ☑ | ⚠ |
-| fast-limit              | ✅ | ✅ | ☑ | ✅ | ☑ | ✅ |
-| slow-limit              | ✅ | ✅ | ☑ | ✅ | ☑ | ✅ |
-| slow-time               | ✅ | ✅ | ☑ | ✅ | ☑ | ✅ |
-| stapm-time              | ✅ | ✅ | ☑ | ⚠ | ☑ | ⚠ |
-| tctl-temp               | ✅ | ✅ | ☑ | ✅ | ☑ | ✅ |
-| vrm-current             | ✅ | ☑ | ☑ | ✅ | ☑ | ✅ |
-| vrmsoc-current          | ✅ | ☑ | ☑ | ✅ | ☑ | ✅ |
-| vrmmax-current          | ✅ | ☑ | ☑ | ✅ | ☑ | ✅ |
-| vrmsocmax-current       | ✅ | ☑ | ☑ | ✅ | ☑ | ✅ |
+| stapm-limit             | ✅ | ✅ | ☑ | ⚠ | ⚠ | ⚠ |
+| fast-limit              | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ |
+| slow-limit              | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ |
+| slow-time               | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ |
+| stapm-time              | ✅ | ✅ | ☑ | ⚠ | ⚠ | ⚠ |
+| tctl-temp               | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ |
+| vrm-current             | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ |
+| vrmsoc-current          | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ |
+| vrmmax-current          | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ |
+| vrmsocmax-current       | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ |
 | psi0-current            | ✅ | ☑ | ☑ | ⚠ | ☑ | ☑ |
 | psi0soc-current         | ✅ | ☑ | ☑ | ⚠ | ☑ | ☑ |
 | max-socclk-frequency    | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
@@ -34,6 +34,8 @@
 | dgpu-skin-temp          | ⛔ | ⛔ | ⛔ | ☑ | ☑ | ✅ |
 | apu-slow-limit          | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ☑ |
 | skin-temp-limit         | ⛔ | ⛔ | ⛔ | ✅ | ☑ | ✅ |
+| power-saving            | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| max-performance         | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## Details for ⚠
 ### Raven gfxclk
@@ -41,13 +43,13 @@
 - no value change can be found or measured on 2500U
 - on some devices it will work if you avoid using frequencies multiple of 10. Play around with values like 917, and it may work.
 
-### Renoir / Cezanne stapm-limit
+### Renoir / Lucienne / Cezanne stapm-limit
 - command is accepted
-- value does change, but gets directly overwritten by current active limit (fast-limit, slow-limit, or other)
+- value does change, but gets directly overwritten by STTv2 (fast-limit or skin-temp-limit)
 
-### Renoir / Cezanne stapm-time
+### Renoir / Lucienne / Cezanne stapm-time
 - command is accepted
-- no value change can be found or measured on PRO 4750U
+- no value change if STTv2 is enabled
 
 ### Renoir psi0
 - command is accepted
@@ -71,8 +73,10 @@ The following processors was used to create the support matrix
 - PRO 4750U
 - R7 4800U
 ## [Lucienne](https://en.wikichip.org/wiki/amd/cores/lucienne) (Zen 2)
+- 5500U
 ## [Cezanne](https://en.wikichip.org/wiki/amd/cores/cezanne) (Zen 3)
 - 5800HS
+- 5600U
 
 # Laptop/Motherboards
 - HP db-series
