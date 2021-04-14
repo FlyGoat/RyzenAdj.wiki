@@ -108,7 +108,7 @@ SoC power is very unlikely to make trouble because it is only for things like me
 ## --psi0-current / PSI0 Limit VDD and --psi0soc-current / PSI0 Limit SoC
 Are not used on my Renoir device, you will see your value changes in PM Table, but there is no power measurement reported on my device
 
-<a name="prochot-deassertion-ramp">prochot-deassertion-ramp</a>
+<a name="prochot-deassertion-ramp"></a>
 ## --prochot-deassertion-ramp
 Would be cool to be able to make the prochot limit a little less harsh to your system. But unfortunately this controls only the power after you did endure the 5 seconds of painful slow 4W performance.
 Still don't know how prochot-deassertion-ramp does work, at least it is nothing in s or ms. I can only confirm that this does handle the limit enforcement after prochot gets released.
