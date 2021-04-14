@@ -39,7 +39,7 @@ To see all of them in action, just run any kind of stress test and execute `ryze
 ## --stapm-limit / STAPM Limit
 has no effect on Renoir if STTv2 is enabled (default). STT does overwrite STAPM Limit with FAST Limit or if STT detects over-temperature the STT power value (`--skin-temp-limit`) gets applied on STAPM.
 
-<img src="images/STAPM_STT_1.png" width="448"> <img src="images/STAPM_STT_2.png" width="448">
+<img src="images/STAPM_STT_1.png" width="448" height="274"> <img src="images/STAPM_STT_2.png" width="448" height="274">
 
 <a name="fast-limit"></a>
 ## --fast-limit / PPT Limit Fast
@@ -51,7 +51,7 @@ But actually, it is only used if `PPT VALUE SLOW` does not hit `PPT LIMIT SLOW`
 - `PPT VALUE SLOW` (average power draw) gets controlled by `SlowPPTTimeConstant`(--slow-time) 
 - `PPT VALUE FAST` is the current power draw
 
-<img src="images/PPT_FAST.png">
+<img src="images/PPT_FAST.png" width="565" height="333">
 
 <a name="slow-limit"></a>
 ## --slow-limit / PPT Limit Slow
@@ -90,7 +90,7 @@ Because the prochot temperature limit is unknown you need to monitor if this lim
 
 Here is an example why the `--tctl-temp=100` is not checked/enforced fast enough and why you need to set it 5-10°C lower than your prochot limit:
 
-<img src="images/Prochot.png">
+<img src="images/Prochot.png" width="565" height="669">
 
 <a name="vrm-current"></a>
 ## --vrm-current / TDC Limit VDD
@@ -170,4 +170,4 @@ Gaming is not affected by the boost delay because you have a constant load on th
 
 If your use-case jumps a lot between idle and load, then you could see up to 50% improvement using `--max-performance` on battery. But you will trade some of your idle battery runtime, so it is best to use this option it only on demand.
 
-<img src="images/acmode_singlecore.png">
+<img src="images/acmode_singlecore.png" width="960" height="720">
