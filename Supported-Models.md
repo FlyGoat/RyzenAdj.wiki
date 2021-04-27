@@ -69,6 +69,17 @@ For Example: if the Manufacture decide to limit your device to VRM Current of 60
 
 Luicenne don't have this new feature because it is Zen2. For example, HP does ship Luicenne and Cezanne in the same product line but only the Cezanne APUs do have this new value range cap.
 
+We are not sure which parameters can capped by the new limit. So far, we did see this feature in action for these parameters:
+- fast-limit (30W HP Probook 455 G8 with 5600U)
+- slow-limit (25W HP Probook 455 G8 with 5600U)
+- vrm-current (60A Lenovo Legion 7 with 5900HX)
+
+Maybe the old way of changing the limits can help, but we don't know if this does help because no Zen3 owner did try it:
+- https://github.com/sibradzic/stapmlifier 
+- or if you want to do it on Windows: https://www.reddit.com/r/Amd/comments/gzd96u/for_anyone_having_problems_getting_ryzen/
+
+If you want to try it out, let us know if this does help to extend this documentation.
+
 # Processors of contributors
 The following processors was used to create the support matrix
 ## [Raven Ridge](https://en.wikichip.org/wiki/amd/cores/raven_ridge) (Zen)
