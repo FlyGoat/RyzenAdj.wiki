@@ -26,17 +26,32 @@ Well, that's not a problem with RyzenAdj itself but probably your ACPI table or 
 Execute `ryzenAdj --info` from time to time to check if your limits are still in place.
 
 ## Temperature or Power limit does not work
-Check if your limit got applied by inspect the power metric table values
-- `ryzenAdj --info`
+There are at least 2 different Problems:
+
+- You hit other limits
+- Your limit was not adjusted despite getting the applied successful message
+
+*Other Limits*
 
 If your custom limit value is reported in PMTable, but it shows that the actual value is below your custom limit definition
+
 - you maybe hitting other limits reported by PMTable, run a benchmark and execute `ryzenAdj --info` during peak load to check which limit is holding you back
 - or you are hitting hidden limits which are not reported by PMTable
 - Maybe ACPI/EC is pulling the limit. Probably ACPI edit or other hacks can disable this limit. But we don't cover these types of hacks here.
 
-If your custom limit value is not shown in the PMTable
+*Misleading applied successful message*
+
+Sometimes you get successful messages even if the value was not changed or if the value was capped during adjustment 
+Check if your limit got applied by inspect the power metric table values by using `ryzenAdj --info`
+
+If your custom value is not shown in the PMTable:
+
 - your command did not work because it is not supported by your device
-- or value got already overwritten by something else
+- value got capped by the allowed value range
+- value got already overwritten by something else
+
+If `--info` doesn't contain your option name or if you can not identity if the problem was a value range or if it was overwritten by something else `--dump-table` will show all PMTable entries.
+To differentiate between "value was overwritten" and "value was capped by value range" you should append the `--dump-table` option to your adjustment parameter list. This will print PMTable before and after Adjustment. This is happening so fast that nothing can overwrite your value in this split second.
 
 ## Would it be possible to add fan control functionality?
 Well that's out of our scope.
