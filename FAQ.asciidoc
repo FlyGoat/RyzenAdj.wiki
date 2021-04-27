@@ -101,3 +101,6 @@ You need to run ryzenAdj as administrator because accessing PCI isn't allowed in
 
 ## Error Message Unable to init ryzenadj, check permission
 This message is used for all kinds of initialization errors. Please try to fix it by going through the solution descriptions of the other error messages.
+
+## inpoutx64 got blocked by Anti Cheat software
+inpoutx64.dll contains inpoutx64.sys which is a driver to enable access to the whole physical memory. It is used to access the PM Table to enable monitoring. You can remove the file if you have trouble with it, adjustments will still work. Only `--info` and `--dump-table` does use the PM Table.
