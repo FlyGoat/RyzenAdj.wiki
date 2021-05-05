@@ -30,10 +30,10 @@
 | max-gfxclk              | ⚠ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
 | min-gfxclk              | ⚠ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
 | prochot-deassertion-ramp| ☑ | ☑ | ☑ | ✅ | ☑ | ✅ |
-| apu-skin-temp           | ⛔ | ⛔ | ⛔ | ✅ | ☑ | ✅ |
-| dgpu-skin-temp          | ⛔ | ⛔ | ⛔ | ☑ | ☑ | ✅ |
-| apu-slow-limit          | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ☑ |
-| skin-temp-limit         | ⛔ | ⛔ | ⛔ | ✅ | ☑ | ✅ |
+| apu-skin-temp           | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ |
+| dgpu-skin-temp          | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ |
+| apu-slow-limit          | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ |
+| skin-temp-limit         | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ |
 | power-saving            | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | max-performance         | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
@@ -43,13 +43,22 @@
 - no value change can be found or measured on 2500U
 - on some devices it will work if you avoid using frequencies multiple of 10. Play around with values like 917, and it may work.
 
-### Renoir / Lucienne / Cezanne stapm-limit
+### STTv2 Dependencies Renoir / Lucienne / Cezanne
+
+#### stapm-limit
+Only usable if STTv2 is disabled, if STTv2 is enabled:
 - command is accepted
 - value does change, but gets directly overwritten by STTv2 (fast-limit or skin-temp-limit)
 
-### Renoir / Lucienne / Cezanne stapm-time
+#### stapm-time
+Only usable if STTv2 is disabled, if STTv2 is enabled:
 - command is accepted
-- no value change if STTv2 is enabled
+- no value change
+
+#### dgpu-skin-temp apu-skin-temp skin-temp-limit
+Only usable if STTv2 is enabled, If STTv2 is disabled:
+- command is accepted
+- limit does change, but has no effect because usage value is not reported
 
 ### Renoir psi0
 - command is accepted
