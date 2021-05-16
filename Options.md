@@ -17,7 +17,7 @@ Combined with any adjustment this option it is useful to detect problems. If som
 --stapm-limit=<u32>       Sustained Power Limit         - STAPM LIMIT (mW)
 --stapm-time=<u32>        STAPM constant time (s)
 ```
-Gets overwritten by SSTv2. Only usable if you did disable SSTv2 (Zen2/Zen3) or if you don't have it (Zen or Zen+)
+Gets overwritten by SSTv2. Only usable if you did disable SSTv2 (Zen2/Zen3) or it is usable if you don't have SSTv2 (Zen or Zen+)
 
 # PPT Limit
 ```
