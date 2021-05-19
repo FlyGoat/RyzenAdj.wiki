@@ -33,6 +33,8 @@ There are at least 2 different Problems:
 - You hit other limits
 - Your limit was not adjusted despite getting the applied successful message
 
+CPU Power management is the result of more than 10 parameters, any of them does effect your CPU clock, not only the ones you try to adjust. To analyze what is happening on your system you need to check the Power Metrics Table (PMTable) by executing `ryzenAdj --info`
+
 *Other Limits*
 
 If your custom limit value is reported in PMTable, but it shows that the actual value is below your custom limit definition
