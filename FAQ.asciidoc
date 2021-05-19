@@ -19,7 +19,7 @@ We didn't found any ways to change voltage on mobile platforms so far.
 No, during boot factory settings gets applied.
 
 ## Why do I lose my values even without restart?
-Each Power change does like disconnecting power cord, or changing energy saving modes does trigger setting of vendor defined limits and will overwrite your values. You need to reapply values after each change.
+Each power change like disconnecting power cord or changing energy saving modes does trigger setting of vendor defined limits and will overwrite your values. You need to reapply values after each change.
 
 On some devices values get reset regularly after some time, even without power mode change.
 
