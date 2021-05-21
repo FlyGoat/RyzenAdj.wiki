@@ -91,6 +91,16 @@ No, it doesn't because your laptop does set this option automatically each time 
 
 But if you are running on cable, you might want to use it. It is possible to enable this battery tuning mode while connected to AC power source. It does cut your idle power consumption in half. So on things like youtube or other light workloads your system will run cooler, and you are doing something for the environment. The downside is a minor performance reduction in the first 10 seconds of each workload. After 10s of load you are back at peak performance.
 
+## Zen3 limits cannot be raised enough, why is it not working?
+Vendors got a new way to lock the power management on Zen3, read more about it here: https://github.com/FlyGoat/RyzenAdj/wiki/Supported-Models#custom-value-range-for-zen3[Custom value range for Zen3]
+But there is a workaround, you can do a trick to never hit the STAPM Limit by setting maximum STAPM duration and resetting the STAPM usage.
+We did include it in the `readjustService.ps1` example script, where it does execute this workaround every ~2-3 minutes of constant CPU load. Just enable the feature by setting it to true.
+```
+# some Zen3 devices have a locked STAPM limit, this workarround resets the stapm timer to have unlimited stapm.
+$resetSTAPMUsage = $true
+```
+
+
 # Error Handling
 
 ## Error Message pcilib: sysfs_write: write failed: Operation not permitted
