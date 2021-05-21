@@ -96,7 +96,9 @@ But even if it does not help, we have found at least one workaround. A clever co
 1. set STAPM duration back to max time
 1. set STAPM limit back to max
 
-The whole process takes around 15-25ms. You can automate it based on STAPM measurements. For example, we did include it in the `readjustService.ps1` example, where it does execute this workaround every ~2-3 minutes. Just enable the feature by setting it to true.
+The whole process takes around 15-25ms. If you set the STAPM duration to max possible value (usually 500) you improve the trick because you need to reset the usage less often. 
+
+You can automate it based on STAPM measurements. For example, we did include it in the `readjustService.ps1` example, where it does execute this workaround every ~2-3 minutes. Just enable the feature by setting it to true.
 ```
 # some Zen3 devices have a locked STAPM limit, this workarround resets the stapm timer to have unlimited stapm.
 $resetSTAPMUsage = $true
