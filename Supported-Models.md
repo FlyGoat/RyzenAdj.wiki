@@ -89,6 +89,20 @@ Maybe the old way of changing the limits can help, but we don't know if this doe
 
 If you want to try it out, let us know if this does help to extend this documentation.
 
+But even if it does not help, we have found at least one workaround. A clever combination of Limit and Time change commands in the correct order with the correct delay can reset the STAPM time. Resetting the timer allows to never reach the STAPM limit. It does only help if you have a Zen3 device with disabled SSTv2 (STAPM will be used in this case) and if your vendor did limit the range of allowed value to an insufficient maximum.
+1. Reduce STAPM limit by 5W
+1. set STAPM duration to 0
+1. wait 10ms until the 0 did clear the calculated power usage history
+1. set STAPM duration back to max time
+1. set STAPM limit back to max
+
+The whole process takes around 15-25ms. You can automate it based on STAPM measurements. For example, we did include it in the `readjustService.ps1` example, where it does execute this workaround every ~2-3 minutes. Just enable the feature by setting it to true.
+```
+# some Zen3 devices have a locked STAPM limit, this workarround resets the stapm timer to have unlimited stapm.
+$resetSTAPMUsage = $true
+```
+
+
 # Processors of contributors
 The following processors was used to create the support matrix
 ## [Raven Ridge](https://en.wikichip.org/wiki/amd/cores/raven_ridge) (Zen)
