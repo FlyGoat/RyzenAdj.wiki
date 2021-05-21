@@ -93,7 +93,8 @@ But if you are running on cable, you might want to use it. It is possible to ena
 
 ## Zen3 limits cannot be raised enough, why is it not working?
 Vendors got a new way to lock the power management on Zen3, read more about it here: https://github.com/FlyGoat/RyzenAdj/wiki/Supported-Models#custom-value-range-for-zen3[Custom value range for Zen3]
-But there is a workaround, you can do a trick to never hit the STAPM Limit by setting maximum STAPM duration and resetting the STAPM usage.
+
+There is a workaround, you can do a trick to never hit the STAPM Limit by resetting the STAPM usage. The trick works best if you set the maximum STAPM duration.
 We did include it in the `readjustService.ps1` example script, where it does execute this workaround every ~2-3 minutes of constant CPU load. Just enable the feature by setting it to true.
 ```
 # some Zen3 devices have a locked STAPM limit, this workarround resets the stapm timer to have unlimited stapm.
