@@ -113,6 +113,7 @@ If you're already running as administrator, check if you have enabled Windows De
 
 ## WinRing0 Err: Driver not loaded Unable to get PCI Obj, check permission
 You need to run ryzenAdj as administrator because accessing PCI isn't allowed in user mode. WinRing0 driver will refuse to load if you don't have enough permissions.
+Maybe Anti Cheat or Anti Virus software can prevent the Winring0 driver from loading, too. But we are not sure about this.
 
 ## Error Message Unable to init ryzenadj, check permission
 This message is used for all kinds of initialization errors. Please try to fix it by going through the solution descriptions of the other error messages.
