@@ -67,6 +67,8 @@ Only usable if STTv2 is enabled, If STTv2 is disabled:
 ### Renoir apu-slow-limit
 - command is accepted
 - value does change, but we cannot see any difference on PRO 4750U
+  *if there is no limit from 'apu-skin-temp' and stapm/fast/slow/skin power setting, it will take effect.
+  tested on Lenovo XiaoXin Pro 13ARE 2020 4800U (BIOS:F0CN30WW)
 
 ## Custom value range for Zen3
 With Zen3 AMD did add a new way to prevent adjustments beyond a definable point. Vendors can now apply upper limits to all PM Table values.
@@ -129,4 +131,5 @@ The following processors was used to create the support matrix
 - ThinkPad E485/E585
 - ThinkPad T14s
 - Lenovo Yoga14s ARE 2020 (Chinese Edition)
+- Lenovo XiaoXin Pro 13ARE 2020 4800U (BIOS:F0CN30WW)
 - ASUS ROG Flow X13
