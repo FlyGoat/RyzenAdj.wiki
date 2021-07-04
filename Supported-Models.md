@@ -67,7 +67,9 @@ Only usable if STTv2 is enabled, If STTv2 is disabled:
 ### Renoir apu-slow-limit
 - command is accepted
 - value does change, but we cannot see any difference on PRO 4750U
+
   *if there is no limit from 'apu-skin-temp' and stapm/fast/slow/skin power setting, it will take effect.
+
   tested on Lenovo XiaoXin Pro 13ARE 2020 4800U (BIOS:F0CN30WW)
 
 ## Custom value range for Zen3
