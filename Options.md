@@ -18,11 +18,11 @@ Combined with any adjustment this option it is useful to detect problems. If som
 --stapm-time=<u32>        STAPM constant time (s)
 ```
 It is the 3rd level Power limit, used after fast limit and after slow limit.
-- Gets overwritten by SSTv2. 
-- Only usable if you did disable SSTv2 (Zen2/Zen3)
-- Only usable if you don't have SSTv2 (Zen or Zen+)
+- Gets overwritten by STTv2. 
+- Only usable if you did disable STTv2 (Zen2/Zen3)
+- Only usable if you don't have STTv2 (Zen or Zen+)
 - Values above slow limit or fast limit would not make sense. Fast Limit > Slow Limit > STAPM Limit
-- With SSTv2 you don't have this 3rd level. (STAPM constant time will be 1 and Sustained Power Limit will be overwritten by current active limit)
+- With STTv2 you don't have this 3rd level. (STAPM constant time will be 1 and Sustained Power Limit will be overwritten by current active limit)
 
 # PPT Limit
 ```
@@ -42,7 +42,7 @@ It is the 3rd level Power limit, used after fast limit and after slow limit.
 ```
 We are not sure how this limit does work in comparison to the other PPT limits because my Renoir test platform reports no value: [[Renoir-Tuning-Guide#apu-slow-limit]] 
 
-# SSTv2
+# STTv2
 ```
 --apu-skin-temp=<u32>    APU Skin Temperature Limit    - STT LIMIT APU (degree C)
 --dgpu-skin-temp=<u32>   dGPU Skin Temperature Limit   - STT LIMIT dGPU (degree C)
