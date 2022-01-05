@@ -5,7 +5,7 @@ Look for a monitoring tool which does give you access to prochot thermal throttl
 
 RyzenAdj does have an `--info` and `--dump-table` option. The info option does already contain the most useful values, but it isn't a proper monitoring tool.
 
-If you are on Windows HWiNFO is a perfect addition to the use of `ryzenAdj --info`. It is great in monitoring frequency and proc-hot problems. For all other usecases the info option is good enough.
+If you are on Windows HWiNFO is a perfect addition to the use of `ryzenAdj --info`. It is great in monitoring frequency and proc-hot problems. For all other usecases the info option is good enough. If HWiNFO doesn't have all the values you need, you can extend it (example how to do can be found in readjustService.ps1)
 
 For Linux, you need some special things too
 - [ryzen_smu](https://gitlab.com/leogx9r/ryzen_smu) has a [scripts/monitor_cpu.py](https://gitlab.com/leogx9r/ryzen_smu/-/blob/master/scripts/monitor_cpu.py) 
