@@ -5,37 +5,37 @@
 * ⚠ Supported, but no effect (some does at least change the PM Table reading)
 * ⛔ Not Supported
 
-|                         | Raven | Picasso | Dali | Renoir | Lucienne | Cezanne |
-|-------------------------|----|----|----|----|----|----|
-| stapm-limit             | ✅ | ✅ | ☑ | ⚠ | ⚠ | ⚠ |
-| fast-limit              | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ |
-| slow-limit              | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ |
-| slow-time               | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ |
-| stapm-time              | ✅ | ✅ | ☑ | ⚠ | ⚠ | ⚠ |
-| tctl-temp               | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ |
-| vrm-current             | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ |
-| vrmsoc-current          | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ |
-| vrmmax-current          | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ |
-| vrmsocmax-current       | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ |
-| psi0-current            | ✅ | ☑ | ☑ | ⚠ | ☑ | ☑ |
-| psi0soc-current         | ✅ | ☑ | ☑ | ⚠ | ☑ | ☑ |
-| max-socclk-frequency    | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
-| min-socclk-frequency    | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
-| max-fclk-frequency      | ✅ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
-| min-fclk-frequency      | ✅ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
-| max-vcn                 | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
-| min-vcn                 | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
-| max-lclk                | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
-| min-lclk                | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
-| max-gfxclk              | ⚠ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
-| min-gfxclk              | ⚠ | ☑ | ☑ | ⛔ | ⛔ | ⛔ |
-| prochot-deassertion-ramp| ☑ | ☑ | ☑ | ✅ | ☑ | ✅ |
-| apu-skin-temp           | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ |
-| dgpu-skin-temp          | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ |
-| apu-slow-limit          | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ |
-| skin-temp-limit         | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ |
-| power-saving            | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| max-performance         | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+|                         | Raven | Picasso | Dali | Renoir | Lucienne | Cezanne | Rembrandt
+|-------------------------|----|----|----|----|----|----|----|
+| stapm-limit             | ✅ | ✅ | ☑ | ⚠ | ⚠ | ⚠ | ☑ |
+| fast-limit              | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ | ☑ |
+| slow-limit              | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ | ☑ |
+| slow-time               | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ | ☑ |
+| stapm-time              | ✅ | ✅ | ☑ | ⚠ | ⚠ | ⚠ | ☑ |
+| tctl-temp               | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ | ☑ |
+| vrm-current             | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ | ☑ |
+| vrmsoc-current          | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ | ☑ |
+| vrmmax-current          | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ | ☑ |
+| vrmsocmax-current       | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ | ☑ |
+| psi0-current            | ✅ | ☑ | ☑ | ⚠ | ☑ | ☑ | ☑ |
+| psi0soc-current         | ✅ | ☑ | ☑ | ⚠ | ☑ | ☑ | ☑ |
+| max-socclk-frequency    | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
+| min-socclk-frequency    | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
+| max-fclk-frequency      | ✅ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
+| min-fclk-frequency      | ✅ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
+| max-vcn                 | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
+| min-vcn                 | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
+| max-lclk                | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
+| min-lclk                | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
+| max-gfxclk              | ⚠ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
+| min-gfxclk              | ⚠ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
+| prochot-deassertion-ramp| ☑ | ☑ | ☑ | ✅ | ☑ | ✅ | ☑ |
+| apu-skin-temp           | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ | ☑ |
+| dgpu-skin-temp          | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ | ☑ |
+| apu-slow-limit          | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ | ☑ |
+| skin-temp-limit         | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ | ☑ |
+| power-saving            | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ☑ |
+| max-performance         | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ☑ |
 
 ## Details for ⚠
 ### Raven gfxclk
@@ -123,9 +123,13 @@ The following processors was used to create the support matrix
 - R7 4800U
 ## [Lucienne](https://en.wikichip.org/wiki/amd/cores/lucienne) (Zen 2)
 - 5500U
+## Van Gogh
+- Aerith (Steam Deck)
 ## [Cezanne](https://en.wikichip.org/wiki/amd/cores/cezanne) (Zen 3)
 - 5800HS
 - 5600U
+## Rembrandt (Zen 3+)
+- 6800U
 
 # Laptop/Motherboards
 - HP db-series
@@ -135,3 +139,4 @@ The following processors was used to create the support matrix
 - Lenovo Yoga14s ARE 2020 (Chinese Edition)
 - Lenovo XiaoXin Pro 13ARE 2020 4800U (BIOS:F0CN30WW)
 - ASUS ROG Flow X13
+- Steam Deck
