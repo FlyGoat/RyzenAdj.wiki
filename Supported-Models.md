@@ -123,7 +123,7 @@ The following processors was used to create the support matrix
 - R7 4800U
 ## [Lucienne](https://en.wikichip.org/wiki/amd/cores/lucienne) (Zen 2)
 - 5500U
-## Van Gogh
+## Van Gogh (Zen 2)
 - Aerith (Steam Deck)
 ## [Cezanne](https://en.wikichip.org/wiki/amd/cores/cezanne) (Zen 3)
 - 5800HS
