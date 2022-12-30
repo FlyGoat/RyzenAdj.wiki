@@ -23,8 +23,8 @@
 | min-socclk-frequency    | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
 | max-fclk-frequency      | ✅ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
 | min-fclk-frequency      | ✅ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
-| max-vcn                 | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
-| min-vcn                 | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
+| max-vcn                 | ☑ | ⛔ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
+| min-vcn                 | ☑ | ⛔ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
 | max-lclk                | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
 | min-lclk                | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
 | max-gfxclk              | ⚠ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
