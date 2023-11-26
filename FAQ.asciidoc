@@ -85,6 +85,7 @@ AMD did introduce it because at the start of any workload CPU doesn't know if yo
 
 ## Can I use --max-performance while on Cable?
 `--max-performance` is basically the cable power profile, it would not make sense to set this option for usage while on AC power source. Your Laptop does already set it automatically.
+On all tested laptops, power saving and max performance bits are never set both at the same time during power state change. The behavior lets us believe that max-performance power-saving does counter each other.
 
 ## Does --power-saving improve battery runtime?
 No, it doesn't because your laptop does set this option automatically each time you unplug the power cord. So technical it does, but you don't need to set it because it gets set automatically.
