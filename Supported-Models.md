@@ -133,6 +133,7 @@ The following processors was used to create the support matrix
 
 # Laptop/Motherboards
 - HP db-series
+- HP T740 thin client
 - ThinkPad A485
 - ThinkPad E485/E585
 - ThinkPad T14s
