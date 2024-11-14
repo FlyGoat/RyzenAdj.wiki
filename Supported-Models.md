@@ -75,12 +75,12 @@ Only usable if STTv2 is enabled, If STTv2 is disabled:
 ## Custom value range for Zen3
 With Zen3 AMD did add a new way to prevent adjustments beyond a definable point. Vendors can now apply upper limits to all PM Table values.
 
-For Example: if the Manufacture decide to limit your device to VRM Current of 60A or SLOW Limit of 35W the following things will happen:
+For Example: if the Manufacture decides to limit your device to VRM Current of 60A or SLOW Limit of 35W the following things will happen:
 - All adjustments return success, even if value did not get set
 - only values below the limit get applied
 - values above the value range like 70A and 40W get changed to 60.001 mA and 35.001 mW
 
-Luicenne don't have this new feature because it is Zen2. For example, HP does ship Luicenne and Cezanne in the same product line but only the Cezanne APUs do have this new value range cap.
+Lucienne don't have this new feature because it is Zen2. For example, HP does ship Lucienne and Cezanne in the same product line, but only the Cezanne APUs do have this new value range cap.
 
 We are not sure which parameters can capped by the new limit. So far, we did see this feature in action for these parameters:
 - fast-limit (30W HP Probook 455 G8 with 5600U)
@@ -109,7 +109,7 @@ There is an untested adjustment which may makes this workaround unnecessary. But
 If you want to try it out, let us know if this does help to extend this documentation.
 
 # Processors of contributors
-The following processors was used to create the support matrix
+The following processors were used to create the support matrix
 ## [Raven Ridge](https://en.wikichip.org/wiki/amd/cores/raven_ridge) (Zen)
 - R3 2300U
 - R5 2500U
