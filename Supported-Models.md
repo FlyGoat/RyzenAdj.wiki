@@ -7,16 +7,16 @@
 
 |                         | Raven | Picasso | Dali | Renoir | Lucienne | Cezanne | Rembrandt
 |-------------------------|----|----|----|----|----|----|----|
-| stapm-limit             | ✅ | ✅ | ☑ | ⚠ | ⚠ | ⚠ | ☑ |
-| fast-limit              | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ | ☑ |
-| slow-limit              | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ | ☑ |
-| slow-time               | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ | ☑ |
-| stapm-time              | ✅ | ✅ | ☑ | ⚠ | ⚠ | ⚠ | ☑ |
-| tctl-temp               | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ | ☑ |
-| vrm-current             | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ | ☑ |
-| vrmsoc-current          | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ | ☑ |
-| vrmmax-current          | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ | ☑ |
-| vrmsocmax-current       | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ | ☑ |
+| stapm-limit             | ✅ | ✅ | ☑ | ⚠ | ⚠ | ⚠ | ⚠ |
+| fast-limit              | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ | ✅ |
+| slow-limit              | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ | ✅ |
+| slow-time               | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ | ✅ |
+| stapm-time              | ✅ | ✅ | ☑ | ⚠ | ⚠ | ⚠ | ⚠ |
+| tctl-temp               | ✅ | ✅ | ☑ | ✅ | ✅ | ✅ | ✅ |
+| vrm-current             | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ | ✅ |
+| vrmsoc-current          | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ | ✅ |
+| vrmmax-current          | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ | ✅ |
+| vrmsocmax-current       | ✅ | ☑ | ☑ | ✅ | ✅ | ✅ | ✅ |
 | psi0-current            | ✅ | ☑ | ☑ | ⚠ | ☑ | ☑ | ☑ |
 | psi0soc-current         | ✅ | ☑ | ☑ | ⚠ | ☑ | ☑ | ☑ |
 | max-socclk-frequency    | ☑ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
@@ -30,7 +30,7 @@
 | max-gfxclk              | ⚠ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
 | min-gfxclk              | ⚠ | ☑ | ☑ | ⛔ | ⛔ | ⛔ | ⛔ |
 | prochot-deassertion-ramp| ☑ | ☑ | ☑ | ✅ | ☑ | ✅ | ☑ |
-| apu-skin-temp           | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ | ☑ |
+| apu-skin-temp           | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ | ✅ |
 | dgpu-skin-temp          | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ | ☑ |
 | apu-slow-limit          | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ | ☑ |
 | skin-temp-limit         | ⛔ | ⛔ | ⛔ | ⚠ | ☑ | ⚠ | ☑ |
@@ -86,6 +86,7 @@ We are not sure which parameters can capped by the new limit. So far, we did see
 - fast-limit (30W HP Probook 455 G8 with 5600U)
 - slow-limit (25W HP Probook 455 G8 with 5600U)
 - vrm-current (60A Lenovo Legion 7 with 5900HX)
+- stapm-limit (65W Tianbei MACO with 6850H, but limit editable in BIOS)
 
 We have found at least one workaround. A clever combination of Limit and Time change commands in the correct order with the correct delay can reset the STAPM time. Resetting the timer allows to never reach the STAPM limit. It does only help if you have a Zen3 device with disabled SSTv2 (STAPM will be used in this case) and if your vendor did limit the range of allowed value to an insufficient maximum.
 1. Reduce STAPM limit by 5W
@@ -107,6 +108,8 @@ There is an untested adjustment which may makes this workaround unnecessary. But
 - or if you want to do it on Windows: https://www.reddit.com/r/Amd/comments/gzd96u/for_anyone_having_problems_getting_ryzen/
 
 If you want to try it out, let us know if this does help to extend this documentation.
+
+For mini pcs running a generic AMI bios, check if AMD CBS is accessible (you might need to hit the advanced keybind, such as ALT+F1). If it is, the limits can be removed or raised in CPU common settings by setting the options to manual.
 
 # Processors of contributors
 The following processors were used to create the support matrix
@@ -130,6 +133,7 @@ The following processors were used to create the support matrix
 - 5600U
 ## Rembrandt (Zen 3+)
 - 6800U
+- 6850H
 
 # Laptop/Motherboards
 - HP db-series
